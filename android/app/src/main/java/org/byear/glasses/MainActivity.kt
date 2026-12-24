@@ -20,6 +20,8 @@ import com.meta.wearable.dat.core.types.PermissionStatus
 import com.meta.wearable.dat.core.types.RegistrationState
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
@@ -37,7 +39,7 @@ class MainActivity : ComponentActivity() {
     if (answer[BLUETOOTH_CONNECT] != false) { Wearables.initialize(this); connect() }
   }
   private val cameraPermission = registerForActivityResult(Wearables.RequestPermissionContract()) { answer ->
-    answer.onSuccess { if (it == PermissionStatus.Granted) start() }
+    answer.onSuccess { if (it == PermissionStatus.Granted) glasses.open() }
   }
 
   @SuppressLint("SetJavaScriptEnabled")
@@ -63,17 +65,31 @@ class MainActivity : ComponentActivity() {
 
   private fun connect() {
     lifecycleScope.launch {
-      Wearables.registrationState.collect { state -> if (state == RegistrationState.REGISTERED) openCamera() else Log.i("ByEar", "glasses: $state") }
+      Wearables.registrationState.collect { state -> Log.i("ByEar", "glasses: $state"); if (state == RegistrationState.REGISTERED) openCamera() }
     }
     if (Wearables.registrationState.value != RegistrationState.REGISTERED) Wearables.startRegistration(this)
   }
 
-  private var started = false
-  private fun start() { if (!started) { started = true; glasses.keepOpen() } }
+  private var looking = false
+  private var cameraAsked = false
 
+  /** The glasses can be put on after the app opens, or folded and opened again, so this keeps looking. */
   private fun openCamera() {
+    if (looking) return
+    looking = true
     lifecycleScope.launch {
-      Wearables.checkPermissionStatus(Permission.CAMERA).onSuccess { if (it == PermissionStatus.Granted) start() else cameraPermission.launch(Permission.CAMERA) }
+      while (isActive) {
+        if (!glasses.isOpen) {
+          Wearables.checkPermissionStatus(Permission.CAMERA)
+              .onSuccess {
+                Log.i("ByEar", "camera permission: $it")
+                if (it == PermissionStatus.Granted) glasses.open()
+                else if (!cameraAsked) { cameraAsked = true; cameraPermission.launch(Permission.CAMERA) }
+              }
+              .onFailure { error, _ -> Log.i("ByEar", "no glasses yet: ${error.description}") }
+        }
+        delay(1500)
+      }
     }
   }
 

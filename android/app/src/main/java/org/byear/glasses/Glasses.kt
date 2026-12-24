@@ -19,8 +19,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /** Opens the camera on the glasses and keeps only the newest picture, so a slow phone never guides from an old one. */
@@ -29,10 +27,10 @@ class Glasses(private val scope: CoroutineScope, private val problem: (String) -
   private var session: DeviceSession? = null
   private var camera: Camera? = null
 
-  /** Tries again until a pair is on somebody's face, and again after they are folded. */
-  fun keepOpen() { scope.launch { while (isActive) { if (session == null) open(); delay(1500) } } }
+  val isOpen get() = session != null
 
-  private fun open() {
+  fun open() {
+    if (session != null) return
     Wearables.createSession(AutoDeviceSelector())
         .fold(
             onSuccess = { opened ->
@@ -40,6 +38,7 @@ class Glasses(private val scope: CoroutineScope, private val problem: (String) -
               scope.launch { opened.errors.collect { problem(it.description) } }
               scope.launch {
                 opened.state.collect { state ->
+                  Log.i("ByEar", "session: $state")
                   if (state == DeviceSessionState.STARTED && camera == null) startCamera(opened)
                   if (state == DeviceSessionState.STOPPED && session === opened) { session = null; camera = null }
                 }
@@ -56,6 +55,7 @@ class Glasses(private val scope: CoroutineScope, private val problem: (String) -
         .fold(
             onSuccess = { added ->
               camera = added
+              scope.launch { added.stream.state.collect { Log.i("ByEar", "camera: $it") } }
               scope.launch(Dispatchers.Default) { added.stream.videoStream.collect { frame -> jpeg(frame)?.let(pictures::trySend) } }
               scope.launch { added.stream.errorStream.collect { problem(it.description) } }
               added.stream.start().onFailure { error, _ -> problem(error.description) }
