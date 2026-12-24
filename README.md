@@ -20,18 +20,20 @@ Open http://localhost:8080, press **Help Nora make dinner**, then **Make her pre
 Watch the film: [`docs/by-ear-film.mp4`](docs/by-ear-film.mp4). Then turn off the lights and [play it yourself](http://localhost:8080/web/game.html).
 
 ## Is this really running on glasses?
-Not on a pair we can hold: we don't own any. This is what we did instead.
+On simulated ones, yes. We don't own a pair, so this is what we could prove without one.
 
 | Piece | Status |
 | --- | --- |
 | The kitchen, Nora and the light | Modelled in code in Blender (`blender/`) |
 | Finding the finger, following the panel, reading the digits, guiding, noticing the slip | **Real program**, working from the glasses' picture only |
 | Where the keys are | From the scene, standing in for Nemotron until the Nebius key arrives |
-| Android app for camera glasses (`android/`) | Written against Meta's Wearables Device Access Toolkit 1.2.0. Has a test for the toolkit's own simulated glasses. **Not compiled or run yet** |
+| Android app for camera glasses (`android/`), built on Meta's Wearables Device Access Toolkit 1.2.0 | **Passed on the toolkit's own simulated glasses** on 24 December 2026, with a video of the 3D kitchen as their camera. It found the finger in 46 of 48 pictures, caught the wrong key, and got the right time running. [What it said, second by second](docs/glasses-run.txt) |
 | The page inside that app | **Finished the dinner** from a recorded video of what the glasses see, played in real time in a desktop browser: it caught the slip, and found the finger in 911 of 960 pictures. `python3 tools/glasses_check.py` |
 | A real pair, a real microwave, a blind person | **Not yet** |
 
-The voice goes to whatever Bluetooth speaker the phone is using. On camera glasses with speakers, that is the glasses.
+The simulator is slow (about one picture a second) and has no speaker, so the test checks what By Ear decided to say, not the sound. On a phone the voice goes to the connected Bluetooth speaker, which should be the glasses. We haven't heard that yet.
+
+By Ear is not made, sponsored or endorsed by Meta. The MIT license covers our code only. More in the [judge's guide](JUDGE.md).
 
 ## What it can do
 | Use | You say | What is different about it |
