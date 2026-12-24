@@ -41,6 +41,7 @@ Every model answer is checked by `src/read.js`: a missing digit key, two keys in
 | Test | Result | What it is not |
 | --- | --- | --- |
 | Camera loop on 3 practice panels | 3 of 3 finished, 22 to 29 s | Drawn panels and a photo of one hand moved by a script. No live person, no Nemotron |
+| Same loop, the finger bounces on the 3 | Heard "it says 2:33", cleared it and ended at 2:30, in 48 s | One run of one slip |
 | Simulated cook, 1,000 runs, display misread 5% of the time | 999 ended at the right time | A simulated hand with invented error rates |
 | Same runs, finger slipped onto Start | 30 of 31 noticed | Same |
 | Tesseract, untuned, on 96 readable displays | 12 right, 3 wrong, 81 unsure | The simple thing to beat, on drawn pictures |
