@@ -1,0 +1,21 @@
+// NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory, called directly. The key stays on the server.
+import { appendFileSync, mkdirSync } from "node:fs";
+import { PANEL_PROMPT, DISPLAY_PROMPT, parse, checkPanel, checkDisplay } from "../src/read.js";
+const E = process.env, PRICE = [.30, .90];                    // dollars per million tokens in and out, from Nebius's model page
+export const spent = { usd: 0, calls: 0 };
+export const ready = () => !!E.NEBIUS_API_KEY;
+export async function ask(content, { system, max = 1500, think = false } = {}) {
+  if (!ready()) throw Object.assign(new Error("There is no Nebius key yet. Put it in the .env file."), { code: 503 });
+  if (spent.usd >= +(E.MAX_USD || 2)) throw Object.assign(new Error("The spending limit for this run was reached."), { code: 429 });
+  const body = { model: E.NEMOTRON_MODEL || "nvidia/Nemotron-3.5-Super-VL", temperature: .6, top_p: .95, max_tokens: max, messages: [...(system ? [{ role: "system", content: system }] : []), { role: "user", content }], chat_template_kwargs: { enable_thinking: think } };
+  const t = performance.now(), r = await fetch((E.NEBIUS_URL || "https://api.tokenfactory.nebius.com/v1") + "/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + E.NEBIUS_API_KEY }, body: JSON.stringify(body), signal: AbortSignal.timeout(+(E.TIMEOUT_MS || 30000)) });
+  const ms = Math.round(performance.now() - t), text = await r.text();
+  if (!r.ok) throw Object.assign(new Error(`Nebius answered ${r.status}: ${text.slice(0, 300)}`), { code: 502, status: r.status });
+  const d = JSON.parse(text), u = d.usage || {}, usd = ((u.prompt_tokens || 0) * PRICE[0] + (u.completion_tokens || 0) * PRICE[1]) / 1e6;
+  spent.usd += usd; spent.calls++;
+  mkdirSync("out", { recursive: true }); appendFileSync("out/usage.jsonl", JSON.stringify({ at: new Date().toISOString(), ms, in: u.prompt_tokens, out: u.completion_tokens, usd }) + "\n");
+  return { text: d.choices?.[0]?.message?.content ?? "", ms, usd, usage: u };
+}
+const pic = url => ({ type: "image_url", image_url: { url } });
+export async function readPanel(image, w, h) { const a = await ask([pic(image), { type: "text", text: "Read this panel." }], { system: PANEL_PROMPT }); let v; try { v = checkPanel(parse(a.text), w, h); } catch (e) { v = { ok: false, why: [e.message] }; } return { ...v, ms: a.ms, usd: a.usd }; }
+export async function readDisplay(image) { const a = await ask([pic(image), { type: "text", text: "Read this display." }], { system: DISPLAY_PROMPT, max: 120 }); let v; try { v = checkDisplay(parse(a.text)); } catch { v = { text: "", sure: false }; } return { ...v, ms: a.ms, usd: a.usd }; }

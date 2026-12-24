@@ -1,0 +1,882 @@
+{
+ "at": "2026-12-24T00:21:12.537Z",
+ "pictures": "drawn by bench/make.py, not real kitchens",
+ "displays": {
+  "tesseract": {
+   "front": {
+    "right": 8,
+    "wrong": 1,
+    "unsure": 15,
+    "failed": 0
+   },
+   "angled": {
+    "right": 4,
+    "wrong": 1,
+    "unsure": 19,
+    "failed": 0
+   },
+   "dim": {
+    "right": 0,
+    "wrong": 1,
+    "unsure": 23,
+    "failed": 0
+   },
+   "glare": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 24,
+    "failed": 0
+   },
+   "hidden": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 24,
+    "failed": 0
+   },
+   "ms": null
+  }
+ },
+ "rows": [
+  {
+   "reader": "tesseract",
+   "file": "classic-front-030.jpg",
+   "truth": "0:30",
+   "said": "0:30",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-front-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-front-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-front-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-front-806.jpg",
+   "truth": "8:06",
+   "said": "8:06",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-front-1205.jpg",
+   "truth": "12:05",
+   "said": "12:05",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-front-349.jpg",
+   "truth": "3:49",
+   "said": "3:49",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-front-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-angled-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-angled-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-angled-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-angled-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-angled-806.jpg",
+   "truth": "8:06",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-angled-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-angled-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-angled-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-dim-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-dim-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-dim-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-dim-233.jpg",
+   "truth": "2:33",
+   "said": "3:33",
+   "s": "wrong"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-dim-806.jpg",
+   "truth": "8:06",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-dim-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-dim-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-dim-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-glare-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-glare-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-glare-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-glare-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-glare-806.jpg",
+   "truth": "8:06",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-glare-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-glare-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-glare-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-hidden-030.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-hidden-115.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-hidden-230.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-hidden-233.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-hidden-806.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-hidden-1205.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-hidden-349.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "classic-hidden-751.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-front-030.jpg",
+   "truth": "0:30",
+   "said": "0:30",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-front-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-front-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-front-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-front-806.jpg",
+   "truth": "8:06",
+   "said": "8:06",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-front-1205.jpg",
+   "truth": "12:05",
+   "said": "12:05",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-front-349.jpg",
+   "truth": "3:49",
+   "said": "3:49",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-front-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-angled-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-angled-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-angled-230.jpg",
+   "truth": "2:30",
+   "said": "2:30",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-angled-233.jpg",
+   "truth": "2:33",
+   "said": "2:33",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-angled-806.jpg",
+   "truth": "8:06",
+   "said": "9:06",
+   "s": "wrong"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-angled-1205.jpg",
+   "truth": "12:05",
+   "said": "12:05",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-angled-349.jpg",
+   "truth": "3:49",
+   "said": "3:49",
+   "s": "right"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-angled-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-dim-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-dim-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-dim-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-dim-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-dim-806.jpg",
+   "truth": "8:06",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-dim-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-dim-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-dim-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-glare-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-glare-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-glare-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-glare-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-glare-806.jpg",
+   "truth": "8:06",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-glare-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-glare-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-glare-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-hidden-030.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-hidden-115.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-hidden-230.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-hidden-233.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-hidden-806.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-hidden-1205.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-hidden-349.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "wide-hidden-751.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-front-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-front-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-front-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-front-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-front-806.jpg",
+   "truth": "8:06",
+   "said": "8:05",
+   "s": "wrong"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-front-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-front-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-front-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-angled-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-angled-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-angled-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-angled-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-angled-806.jpg",
+   "truth": "8:06",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-angled-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-angled-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-angled-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-dim-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-dim-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-dim-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-dim-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-dim-806.jpg",
+   "truth": "8:06",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-dim-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-dim-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-dim-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-glare-030.jpg",
+   "truth": "0:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-glare-115.jpg",
+   "truth": "1:15",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-glare-230.jpg",
+   "truth": "2:30",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-glare-233.jpg",
+   "truth": "2:33",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-glare-806.jpg",
+   "truth": "8:06",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-glare-1205.jpg",
+   "truth": "12:05",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-glare-349.jpg",
+   "truth": "3:49",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-glare-751.jpg",
+   "truth": "7:51",
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-hidden-030.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-hidden-115.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-hidden-230.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-hidden-233.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-hidden-806.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-hidden-1205.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-hidden-349.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  },
+  {
+   "reader": "tesseract",
+   "file": "tower-hidden-751.jpg",
+   "truth": null,
+   "said": null,
+   "s": "unsure"
+  }
+ ],
+ "usd": 0
+}

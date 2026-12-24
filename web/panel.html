@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>By Ear: a microwave to practise on</title><style>
+@font-face{font-family:A;font-weight:700;src:url(/web/fonts/700.woff2)}*{box-sizing:border-box;margin:0}html,body{height:100%;background:#0b0c0e;overflow:hidden}body{display:grid;place-items:center;font-family:A,Verdana,sans-serif}
+#p{position:relative;height:min(100dvh,calc(100vw*var(--r)));aspect-ratio:1/var(--r);background:linear-gradient(150deg,#363a43,#1b1d22 45%,#2a2d34);container-type:inline-size;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+b{position:absolute;transform:translate(-50%,-50%);color:#fff7eb;font-size:6.4cqi;white-space:nowrap}b.n{font-size:9.6cqi}#d{position:absolute;left:12%;right:12%;top:4%;height:12.5%;background:#040706;border-radius:10px;display:grid;place-items:center}#d svg{height:62%}</style></head><body><div id="p"></div><script type="module">
+import { PANELS, Microwave } from "/src/microwave.js"; import { seven } from "/web/seven.js";
+const q = new URLSearchParams(location.search), p = PANELS[q.get("m")] || PANELS.classic, mw = window.mw = new Microwave(p), el = document.getElementById("p"); el.style.setProperty("--r", p.ratio);
+el.innerHTML = '<div id="d"></div>' + Object.entries(p.keys).map(([k, [x, y]]) => `<b class="${/\d/.test(k) ? "n" : ""}" style="left:${x * 100}%;top:${y * 100}%">${k}</b>`).join("");
+let was; setInterval(() => { mw.tick(.1); if (mw.display != was) document.getElementById("d").innerHTML = seven(was = mw.display); }, 100);
+let ctx; el.onpointerdown = e => { const r = el.getBoundingClientRect(), k = mw.at((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); mw.press(k); if (k) { ctx ??= new AudioContext(); const o = ctx.createOscillator(); o.frequency.value = 1180; o.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .08); } };
+</script></body></html>
