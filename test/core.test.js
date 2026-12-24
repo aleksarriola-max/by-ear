@@ -5,7 +5,7 @@ for (const [id, p] of Object.entries(PANELS)) for (const goal of ["230", "45", "
   test(`${id}: sets ${show(goal)} and starts it`, () => { const r = play(p, goal); assert.ok(r.ok, said(r).join()); assert.equal(r.started, show(goal)); assert.ok(!said(r).includes("wrong")); });
 test("a slip is named and cleared, then it still gets there", () => {
   let n = 0; const r = play(PANELS.classic, "230", { rand: () => ++n, slip: 0 }); assert.ok(r.ok);
-  const g = new Guide(PANELS.classic, "230"), d = t => [...g.display(t), ...g.display(t)];
+  const g = new Guide(PANELS.classic, "230"), d = t => [...g.display(t), ...g.display(t), ...g.display(t)];
   d("6:42"); d("0:00"); d("0:02"); assert.deepEqual(d("0:26"), [{ say: "wrong", text: "0:26" }]); assert.equal(g.want, "Stop"); assert.equal(d("6:42")[0].say, "cleared"); assert.equal(g.want, "Time Cook");
 });
 test("one stray reading changes nothing", () => { const g = new Guide(PANELS.classic, "230"); g.display("6:42"); g.display("6:42"); assert.deepEqual(g.display("0:00"), []); g.display("6:42"); g.display("6:42"); assert.equal(g.want, "Time Cook"); });

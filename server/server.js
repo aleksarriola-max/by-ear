@@ -4,7 +4,7 @@ import { ready, readPanel, readDisplay, readLabels, spent } from "./nemotron.js"
 const ROOT = fileURLToPath(new URL("..", import.meta.url)), PORT = +(process.env.PORT || 8080), OPEN = ["web", "src", "dist", "vendor"];
 const TYPE = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".woff2": "font/woff2" };
 const PAGES = { "/": "web/game.html", "/camera": "web/camera.html", "/panel": "web/panel.html" }, hits = new Map();
-const limited = ip => { const now = Date.now(), h = (hits.get(ip) || []).filter(t => now - t < 60000); h.push(now); hits.set(ip, h); if (hits.size > 5000) hits.clear(); return h.length > 90; };
+const limited = ip => { const now = Date.now(), h = (hits.get(ip) || []).filter(t => now - t < 60000); h.push(now); hits.set(ip, h); if (hits.size > 5000) hits.clear(); return h.length > 180; };
 const body = req => new Promise((ok, no) => { let n = 0; const b = []; req.on("data", d => { if ((n += d.length) > 6e6) { no(Object.assign(new Error("picture too large"), { code: 413 })); req.destroy(); } else b.push(d); }); req.on("end", () => { try { ok(JSON.parse(Buffer.concat(b))); } catch { no(Object.assign(new Error("not JSON"), { code: 400 })); } }); });
 export const server = createServer(async (req, res) => {
   const send = (code, data, type = "application/json") => { res.writeHead(code, { "content-type": type, "x-content-type-options": "nosniff", "cache-control": "no-store" }); res.end(typeof data == "string" || Buffer.isBuffer(data) ? data : JSON.stringify(data)); };

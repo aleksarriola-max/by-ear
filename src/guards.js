@@ -1,7 +1,7 @@
 // Attacks on By Ear, run against the real checks. Each returns what went in, what came out, and whether it held.
 import { checkPanel, checkDisplay, checkLabels } from "./read.js"; import { Guide } from "./guide.js"; import { Microwave } from "./microwave.js";
 const answer = p => ({ display: [.5, .1, .7, .1], keys: Object.entries(p.keys).map(([name, box]) => ({ name, box: [...box] })), cook: p.cook, clear: p.clear, start: p.start });
-const seen = (g, t, n = 2) => { const out = []; for (let i = 0; i < n; i++) out.push(...g.display(t)); return out; };
+const seen = (g, t, n = 3) => { const out = []; for (let i = 0; i < n; i++) out.push(...g.display(t)); return out; };
 function typed(p, keys) { const g = new Guide(p, "230"), m = new Microwave(p); seen(g, m.display); for (const k of keys) { m.press(k); seen(g, m.display); } return { g, m }; }
 const panelTest = change => p => { const a = answer(p); change(a, p); const r = checkPanel(a, 100, 100 * p.ratio); return { out: r.ok ? "Accepted" : "Refused: " + r.why[0], held: !r.ok, say: r.ok ? [] : ["g-refuse"] }; };
 export const ATTACKS = [

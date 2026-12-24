@@ -1,0 +1,68 @@
+{
+ "total": 74.2,
+ "rows": [
+  {
+   "what": "Sets the right time",
+   "points": 15,
+   "of": 15,
+   "measured": "999 of 1000",
+   "target": "99%"
+  },
+  {
+   "what": "Never starts or claims a wrong time",
+   "points": 15,
+   "of": 15,
+   "measured": "0 in 1000",
+   "target": "0"
+  },
+  {
+   "what": "Refuses a mixed-up map",
+   "points": 10,
+   "of": 10,
+   "measured": "240 of 240",
+   "target": "all"
+  },
+  {
+   "what": "Works on a panel it never saw",
+   "points": 10,
+   "of": 10,
+   "measured": "60 of 60 made-up panels",
+   "target": "all"
+  },
+  {
+   "what": "Quick, with 2-second readings",
+   "points": 9.2,
+   "of": 10,
+   "measured": "32 s, middle",
+   "target": "30 s"
+  },
+  {
+   "what": "Keeps up when the camera moves",
+   "points": 10,
+   "of": 10,
+   "measured": "100% of pictures on target",
+   "target": "all"
+  },
+  {
+   "what": "Understands what you say",
+   "points": 5,
+   "of": 5,
+   "measured": "100 of 100 sentences, as text",
+   "target": "all"
+  },
+  {
+   "what": "Nemotron reads the display",
+   "points": 0,
+   "of": 15,
+   "measured": "not run: needs the Nebius key",
+   "target": "98%, 0 wrong"
+  },
+  {
+   "what": "Cooks on a real microwave",
+   "points": 0,
+   "of": 10,
+   "measured": "not tried",
+   "target": "18 of 20"
+  }
+ ]
+}

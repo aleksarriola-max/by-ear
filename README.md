@@ -57,7 +57,8 @@ You can try all of these in the tour. The buttons run the same code as the app (
 | A digit is covered, or the time is impossible | Doesn't believe it, asks you to hold still |
 | A key is missing, or two are in one place | Refuses the whole panel |
 | A sticker gives it orders | Keeps it as a label. The model never chooses the next key |
-| One wrong reading | Ignores it. Two equal readings are needed |
+| One wrong reading, or two | Ignores it. Bad news needs three equal readings |
+| The clock shows the very time you want | Knows the difference |
 | The finger bounces, or hits Start too soon | Says what the display shows and sends you to clear it |
 | The internet drops | Says so out loud and stops giving directions |
 | You change the time halfway | Clears first, then starts over |
@@ -65,14 +66,27 @@ You can try all of these in the tour. The buttons run the same code as the app (
 | **The model is wrong twice in a row and sounds sure** | **Gets through.** This is why the exam counts sure, wrong answers apart |
 
 ## What we measured
-| Test | Result | What it is not |
+`npm run score` uses the app and gives it a mark. Today: **74 of 100**. The missing points are the last two rows.
+
+| What | Points | Measured |
 | --- | --- | --- |
-| A reader that takes 2 s, 5% misread, 8% double presses, 1,000 runs | 996 ended at 2:30, 3 gave up safely, 0 started with a wrong time | A simulated person |
-| The same with our first version | 0 of 200 finished: it asked for the key again before it could see the display | Same |
-| Camera page, camera moving | Finished in 31 s; 63 s when the finger bounced on the 3 | A drawn panel and a photo of one hand moved by a script |
-| Camera page with a stand-in for Nemotron that takes 2 s, camera moving | Finished in 81 s | Tests our side only. The stand-in knows the answers |
+| Sets the right time | 15 of 15 | 999 of 1000 |
+| Never starts or claims a wrong time | 15 of 15 | 0 in 1000 |
+| Refuses a mixed-up map | 10 of 10 | 240 of 240 |
+| Works on a panel it never saw | 10 of 10 | 60 of 60 made-up panels |
+| Quick, with 2-second readings | 9.2 of 10 | 32 s, middle |
+| Keeps up when the camera moves | 10 of 10 | 100% of pictures on target |
+| Understands what you say | 5 of 5 | 100 of 100 sentences, as text |
+| Nemotron reads the display | 0 of 15 | not run: needs the Nebius key |
+| Cooks on a real microwave | 0 of 10 | not tried |
+
+The first five rows use a pretend person and a pretend 2-second reader that gets 5% of readings wrong, on 60 made-up microwaves and our own three. No real kitchen, no real microphone.
+
+| Other tests | Result | What it is not |
+| --- | --- | --- |
+| Camera page, camera moving | Finished in 31 s | A drawn panel and a photo of one hand moved by a script |
+| The same, with a stand-in for Nemotron that takes 2 s | Finished in 60 s; 112 s when the finger bounced on the 3 | Tests our side only. The stand-in knows the answers |
 | The stand-in mixes up Stop and Start | Refused before anyone was guided | Same |
-| Commands, given as text | Time changed halfway, cleared, ended at 2:30 | No microphone or real accent was tested |
 | Tesseract, untuned, on 96 readable displays | 12 right, 3 wrong, 81 unsure | The simple thing to beat, on drawn pictures |
 | **Nemotron on the exam** | **Not run yet** | |
 

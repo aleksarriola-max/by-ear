@@ -11,11 +11,11 @@ function numbers(t) {
 }
 export const MAX = 30 * 60;                        // nobody needs half an hour in a microwave by voice alone
 export function seconds(text) {
-  let t = " " + text.toLowerCase().replace(/[-:]/g, " ").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim() + " ", more = 0;
+  let t = " " + text.toLowerCase().replace(/\ba couple( of)? minutes\b/, "2 minutes").replace(/\b(three quarters|3 quarters) of a minute\b/, "45 seconds").replace(/\b(a|one|1) quarter of a minute\b/, "15 seconds").replace(/\b(an|one|1) hour\b/, "60 minutes").replace(/\b(?:a|one) hundred(?: and)? (twenty|thirty|forty|fifty|ten)\b/, (_, w) => 100 + ({ ten: 10 }[w] ?? TENS[w])).replace(/\b(?:a|one) hundred\b/, "100").replace(/[-:]/g, " ").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim() + " ", more = 0;
   if (/ (and|or) a half /.test(t)) { if (!/ minutes? /.test(t)) return null; more = 30; t = t.replace(/ and a half /, " "); }
   t = t.replace(/ half a minute | half minute /, " 30 seconds ").replace(/ (a|an) minute /, " 1 minute ").replace(/ and /g, " ").replace(/ mins? /g, " minutes ").replace(/ secs? /g, " seconds ").replace(/ minute /g, " minutes ").replace(/ second /g, " seconds ");
   const n = numbers(t.trim()), num = n.filter(v => typeof v == "number"), im = n.indexOf("minutes"), is = n.indexOf("seconds");
-  if (!num.length || num.length > 3) return null;
+  if (!num.length || num.length > 3 || n.includes("hundred")) return null;
   if (im > 0) { const m = n[im - 1], rest = n.slice(im + 1).filter(v => typeof v == "number"); if (typeof m != "number" || num.length > 2 || rest.length > 1 || rest[0] > 59 || (num.length == 2 && !rest.length)) return null; return m * 60 + (rest[0] ?? 0) + more; }
   if (is > 0) return num.length == 1 ? num[0] : null;
   if (num.length == 3) return num[1] == 0 && num[2] < 10 ? num[0] * 60 + num[2] : null;   // two oh five
@@ -27,14 +27,14 @@ export function understand(text) {
   const t = " " + String(text ?? "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9: ]/g, " ").replace(/\s+/g, " ").trim() + " ", has = r => r.test(t);
   if (t.trim() == "") return null;
   if (has(/ (stop|cancel|quiet|pause) /)) return { do: "stop" };
-  if (has(/ (no|nope|not|dont|never|wait) /)) return { do: "no" };
-  if (has(/ (again|repeat) | say that /)) return { do: "again" };
-  if (has(/ (keys|buttons) /) && has(/ (read|what|which|tell|list) /)) return { do: "keys" };
+  if (has(/ (no|nope|nah|not|dont|never|wait|but|hold on) /)) return { do: "no" };
   if (has(/ (find|look|scan) /)) return { do: "find" };
-  if (has(/ (display|screen|clock) | what does it say | what time /)) return { do: "display" };
+  if (has(/ (repeat|pardon) | say (that|it) | what did you say | sorry |^ (again|what|one more time|come again) $/)) return { do: "again" };
+  if (has(/ (keys|buttons) /) && has(/ (read|what|which|tell|list) /)) return { do: "keys" };
+  if (has(/ (display|screen|clock|readout) | (what does|whats) it say | what time | how much time /)) return { do: "display" };
   if (has(/ (help|what can) /)) return { do: "help" };
   const s = seconds(t); if (s != null) return s < 1 ? null : s > MAX ? { do: "long" } : { do: "time", goal: asGoal(s) };
-  if (/^ (yes|yeah|yep|yes please|go ahead|yes start it|start it|yes start) $/.test(t)) return { do: "yes" };   // the whole sentence, nothing looser
+  if (/^ (?:(?:yes|yeah|yep|yup|sure|ok|okay|alright|please|go|go ahead|start|start it|do it|thats right|right|correct) )+$/.test(t)) return { do: "yes" };   // the whole sentence, nothing looser
   return null;
 }
 // "2:30" as clips: Two, thirty

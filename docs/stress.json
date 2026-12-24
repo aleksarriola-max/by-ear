@@ -5,48 +5,48 @@
  "rows": [
   {
    "misread": 0,
-   "ended right": 998,
-   "gave up": 2,
+   "ended right": 999,
+   "gave up": 1,
    "said running, wrong time": 0,
-   "finger slipped onto Start": 39,
-   "noticed": 39,
+   "finger slipped onto Start": 38,
+   "noticed": 38,
    "seconds to notice, worst": 0.9
   },
   {
    "misread": 0.02,
-   "ended right": 998,
-   "gave up": 2,
+   "ended right": 999,
+   "gave up": 1,
    "said running, wrong time": 0,
-   "finger slipped onto Start": 48,
-   "noticed": 47,
-   "seconds to notice, worst": 1.2
+   "finger slipped onto Start": 39,
+   "noticed": 39,
+   "seconds to notice, worst": 1.5
   },
   {
    "misread": 0.05,
-   "ended right": 983,
-   "gave up": 16,
-   "said running, wrong time": 1,
-   "finger slipped onto Start": 37,
-   "noticed": 37,
+   "ended right": 1000,
+   "gave up": 0,
+   "said running, wrong time": 0,
+   "finger slipped onto Start": 44,
+   "noticed": 44,
    "seconds to notice, worst": 0.9
   },
   {
    "misread": 0.1,
-   "ended right": 949,
-   "gave up": 51,
+   "ended right": 1000,
+   "gave up": 0,
    "said running, wrong time": 0,
-   "finger slipped onto Start": 38,
-   "noticed": 37,
-   "seconds to notice, worst": 1.5
+   "finger slipped onto Start": 30,
+   "noticed": 30,
+   "seconds to notice, worst": 1.4
   },
   {
    "misread": 0.2,
-   "ended right": 867,
-   "gave up": 130,
-   "said running, wrong time": 3,
-   "finger slipped onto Start": 40,
-   "noticed": 39,
-   "seconds to notice, worst": 2.3
+   "ended right": 999,
+   "gave up": 1,
+   "said running, wrong time": 0,
+   "finger slipped onto Start": 28,
+   "noticed": 26,
+   "seconds to notice, worst": 1.8
   }
  ]
 }

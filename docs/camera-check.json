@@ -3,24 +3,20 @@
  "not": "No physical microwave and no live person. 'Stand-in' means a fake Nebius server that knows the answers and takes 2 seconds: it tests our side, not Nemotron.",
  "runs": [
   {
-   "case": "still camera",
-   "seconds": 25
-  },
-  {
    "case": "moving camera",
    "seconds": 31
   },
   {
-   "case": "moving camera, finger bounces on the 3",
-   "seconds": 63
-  },
-  {
    "case": "moving camera, stand-in at 2 s",
-   "seconds": 81
+   "seconds": 60
   },
   {
    "case": "moving camera, stand-in at 2 s, finger bounces on the 3",
-   "seconds": 162
+   "seconds": 112
+  },
+  {
+   "case": "still camera, time changed halfway by command",
+   "seconds": 43
   },
   {
    "case": "stand-in mixes up Stop and Start",
