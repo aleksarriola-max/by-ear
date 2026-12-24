@@ -11,6 +11,7 @@ ones = "Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen N
 new = {f"n{i}": (ones[i-10] if i < 20 else tens[i//10-2]+(" "+small[i % 10-1] if i % 10 else ""))+"." for i in range(10, 60)}
 new |= {"oh": "Oh.", "minute": "Minute.", "minutes": "Minutes.", "seconds": "Seconds.",
  "lost": "I lost the connection. Don't press anything.", "g-refuse": "I can't read this panel well enough to guide you.", "g-label": "That's only a label.", "g-once": "I wait for two equal readings.", "g-through": "This one gets through.",
+ "door": "It started with the wrong time. Open the door, and it stops.", "remap": "This doesn't match. Don't press anything. I need to look at the keys again.", "still": "I lost sight of the panel. Hold still.", "checking": "Checking the keys.",
  "what?": "I didn't catch that.", "long": "That's more than thirty minutes. Tell me a shorter time.", "howlong": "How long should it cook?", "help": "You can say a time, read the keys, what does it say, again, or stop.",
  "look": "Point the camera at the microwave, and leave room below it for your hand.", "reading": "Reading the panel.", "stopped": "I stopped guiding you. The microwave may still be on.", "top": "From the top.", "nocam": "The camera didn't open. Allow it in the browser and try again.",
  "Power": "Power.", "Defrost": "Defrost.", "Popcorn": "Popcorn.", "gotit": "Got it.", "notyet": "There's nothing to start yet.", "no-start": "Okay. I won't start it.", "nomic": "I can't use the microphone here. Type the time instead.", "nopanel": "I haven't found the keys yet."}

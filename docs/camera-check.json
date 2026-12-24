@@ -1,32 +1,31 @@
 {
- "what": "The camera page, start to finish, seeing only pixels: a drawn, tilted practice panel plus a cut-out photo of one real hand, moved by a script that obeys the voice.",
- "not": "No physical microwave, no live person, and not Nemotron: the display was read by our own reader for our own digits and the panel corners were clicked by the script.",
+ "what": "The camera page, start to finish, seeing only pixels: a drawn, tilted practice panel and a photo of one real hand, moved by a script that obeys the voice.",
+ "not": "No physical microwave and no live person. 'Stand-in' means a fake Nebius server that knows the answers and takes 2 seconds: it tests our side, not Nemotron.",
  "runs": [
   {
-   "panel": "Digits first",
-   "finished": true,
-   "seconds": 21
+   "case": "still camera",
+   "seconds": 25
   },
   {
-   "panel": "Two columns",
-   "finished": true,
-   "seconds": 24
+   "case": "moving camera",
+   "seconds": 31
   },
   {
-   "panel": "Classic, finger bounces on the 3",
-   "finished": true,
-   "seconds": 48
+   "case": "moving camera, finger bounces on the 3",
+   "seconds": 63
   },
   {
-   "panel": "Classic, time changed halfway by command",
-   "finished": true,
-   "seconds": 41
+   "case": "moving camera, stand-in at 2 s",
+   "seconds": 81
+  },
+  {
+   "case": "moving camera, stand-in at 2 s, finger bounces on the 3",
+   "seconds": 162
+  },
+  {
+   "case": "stand-in mixes up Stop and Start",
+   "result": "refused by the second look, nobody was guided"
   }
  ],
- "finger error, middle, share of panel width": [
-  0.017,
-  0.018
- ],
- "failed on the way": "Before the hand search used a square, the hand was missed in a wide picture. A badly cut hand photo was also missed on one panel.",
- "commands": "Sentences were given as text, not through a microphone."
+ "the camera's movement": "up to 110 px sideways, 45 px up and down, 3.4 degrees, 7% closer or farther, in a 1280 px picture"
 }

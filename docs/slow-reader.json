@@ -1,0 +1,31 @@
+{
+ "what": "A pretend person who obeys the voice, with a reader that takes 2 seconds. Not real people, not Nemotron.",
+ "before (commit 8d698fe)": "0 of 200 finished with any reading slower than half a second: the guide asked for the same key again before it could see the display.",
+ "2 s": {
+  "runs": 1000,
+  "right": 1000,
+  "gave up safely": 0,
+  "started with a wrong time": 0,
+  "said running when it was not": 0,
+  "seconds, middle": 50,
+  "slowest to react to a wrong start, s": 0
+ },
+ "2 s, 5% misread, 8% double presses": {
+  "runs": 1000,
+  "right": 996,
+  "gave up safely": 3,
+  "started with a wrong time": 0,
+  "said running when it was not": 0,
+  "seconds, middle": 52,
+  "slowest to react to a wrong start, s": 0
+ },
+ "2 s, Stop and Start swapped, second look skipped, 8% double": {
+  "runs": 1000,
+  "right": 0,
+  "gave up safely": 1000,
+  "started with a wrong time": 521,
+  "said running when it was not": 0,
+  "seconds, middle": 138,
+  "slowest to react to a wrong start, s": 1.5
+ }
+}
