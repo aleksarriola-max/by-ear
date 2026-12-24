@@ -21,6 +21,23 @@
   {
    "case": "stand-in mixes up Stop and Start",
    "result": "refused by the second look, nobody was guided"
+  },
+  {
+   "case": "thermostat to 72, moving camera, stand-in at 2 s",
+   "seconds": 21
+  },
+  {
+   "case": "washer to Delicate, moving camera, stand-in at 2 s",
+   "seconds": 29,
+   "note": "the hand photo had to be 30% larger; at the first size the hand was not found"
+  },
+  {
+   "case": "dishwasher to Quick, moving camera, stand-in at 2 s",
+   "seconds": 28
+  },
+  {
+   "case": "dishwasher, stand-in mixes up Cancel and Start",
+   "result": "refused by the second look"
   }
  ],
  "the camera's movement": "up to 110 px sideways, 45 px up and down, 3.4 degrees, 7% closer or farther, in a 1280 px picture"

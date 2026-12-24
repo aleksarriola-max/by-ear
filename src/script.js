@@ -7,5 +7,5 @@ export const TOUR = [
   { id: "check", tab: "Check", title: "Every press gets checked", by: "Nemotron, then plain code", lines: ["After every press, the display is read again. Listen to what happens when the finger bounces on the three."], after: ["It never assumes a press worked."] },
   { id: "ask", tab: "Ask", title: "Nothing starts without a yes", by: "You", lines: ["Now the time is right. But it won't tell you to press Start until you say yes."] },
   { id: "break", tab: "Break it", title: "Try to break it", by: "Plain code", lines: ["Your turn. Try to break it. Every button runs the real checks.", "Nine of these are caught. One is not, and you should know which."] },
-  { id: "limits", tab: "Not yet", title: "What we haven't proven", by: "", lines: ["Here is what we haven't proven.", "It hasn't touched a real microwave, and no blind person has tried it yet. That comes first, before we say it helps.", "And it is only for microwaves. A stove can burn you."] },
+  { id: "limits", tab: "Not yet", title: "What we haven't proven", by: "", lines: ["Here is what we haven't proven.", "It hasn't touched a real microwave, and no blind person has tried it yet. That comes first, before we say it helps.", "It also works a thermostat, a washing machine and a dishwasher. Not stoves. A stove can burn you."] },
 ];

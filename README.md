@@ -1,10 +1,20 @@
 # By Ear
 
-**Cook on a flat-glass microwave you cannot see.** A camera watches your finger, a voice moves it to the right key, and after every press By Ear looks at the display to check what the microwave really did.
+**Use a flat-glass machine you cannot see.** A camera watches your finger, a voice moves it to the right key, and after every press By Ear looks at the display to check what the machine really did.
 
 Flat glass has no edges to feel. Other tools help you find a key. By Ear also catches the moment the wrong time went in:
 
 > "Three. Press." *(the finger bounces)* "Wait. It says 2:33. Let's clear it."
+
+## Four machines, four ways of using a panel
+| Machine | What you say | What it does |
+| --- | --- | --- |
+| Microwave | "Two minutes thirty" | Types the time, digit by digit |
+| Thermostat | "Set it to seventy two" | "Warmer. Press. Five times." Then it reads the number and corrects |
+| Washing machine | "Delicate" | Presses one key until the cycle comes up, and reads each one aloud |
+| Dishwasher | "Quick" | Finds that cycle's own key |
+
+Any machine with a Start key asks before it is pressed. All four notice a wrong press and stop when the keys are not where they should be. **Ovens and stoves are refused:** one missed slip there can burn someone.
 
 ## Try it
 You need Node 22.9 or newer. There is nothing to install.
@@ -73,19 +83,21 @@ You can try all of these in the tour. The buttons run the same code as the app (
 | Sets the right time | 15 of 15 | 999 of 1000 |
 | Never starts or claims a wrong time | 15 of 15 | 0 in 1000 |
 | Refuses a mixed-up map | 10 of 10 | 240 of 240 |
-| Works on a panel it never saw | 10 of 10 | 60 of 60 made-up panels |
+| Does other machines too | 5 of 5 | 1200 of 1200 on a thermostat, a washer and a dishwasher |
+| Works on a panel it never saw | 5 of 5 | 60 of 60 made-up panels |
 | Quick, with 2-second readings | 9.2 of 10 | 32 s, middle |
 | Keeps up when the camera moves | 10 of 10 | 100% of pictures on target |
 | Understands what you say | 5 of 5 | 100 of 100 sentences, as text |
 | Nemotron reads the display | 0 of 15 | not run: needs the Nebius key |
 | Cooks on a real microwave | 0 of 10 | not tried |
 
-The first five rows use a pretend person and a pretend 2-second reader that gets 5% of readings wrong, on 60 made-up microwaves and our own three. No real kitchen, no real microphone.
+Rows 1, 2, 4, 5 and 6 use a pretend person and a pretend 2-second reader that gets 5% of readings wrong, on 60 made-up microwaves, our own three, and one each of the other machines. No real kitchen, no real microphone.
 
 | Other tests | Result | What it is not |
 | --- | --- | --- |
 | Camera page, camera moving | Finished in 31 s | A drawn panel and a photo of one hand moved by a script |
 | The same, with a stand-in for Nemotron that takes 2 s | Finished in 60 s; 112 s when the finger bounced on the 3 | Tests our side only. The stand-in knows the answers |
+| Thermostat, washer and dishwasher, camera moving, stand-in at 2 s | Finished in 21, 29 and 28 s | Same |
 | The stand-in mixes up Stop and Start | Refused before anyone was guided | Same |
 | Tesseract, untuned, on 96 readable displays | 12 right, 3 wrong, 81 unsure | The simple thing to beat, on drawn pictures |
 | **Nemotron on the exam** | **Not run yet** | |
@@ -96,6 +108,7 @@ Repeat them: `npm test`, `npm run stress`, `npm run bench -- --baselines`. The c
 - No blind person has used it. That comes before any claim that it helps.
 - It has not run on a real microwave or on smart glasses. For glasses, the plan is a phone app that takes the picture and the sound through the maker's developer kit.
 - The camera can move a little, as in the test. Turning away and back at a very different angle needs the keys to be found again.
-- It is for microwaves only. A stove or an oven can burn someone, and one missed slip is too many there.
+- Only drawn machines have been tried. A real washer may show icons or lights in place of words, and those are not read yet.
+- Ovens and stoves are refused on purpose.
 
 MIT license. Other people's files are listed in `THIRD_PARTY.md`.

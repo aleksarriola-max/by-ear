@@ -23,7 +23,12 @@ export function seconds(text) {
   return num[0] > 99 && num[0] < 10000 && num[0] % 100 < 60 ? Math.floor(num[0] / 100) * 60 + num[0] % 100 : null;   // 230
 }
 export const asGoal = s => String(Math.floor(s / 60) * 100 + s % 60);
-export function understand(text) {
+// What to set another machine to: a number for a thermostat, one of the choices for a washer
+export function choice(text, panel) {
+  if (panel.kind == "step") { const n = numbers(" ".concat(text.toLowerCase().replace(/[^a-z0-9 ]/g, " ")).replace(/\s+/g, " ").trim()).filter(v => typeof v == "number"); return n.length == 1 && n[0] >= (panel.min ?? 0) && n[0] <= (panel.max ?? 999) ? String(n[0]) : null; }
+  const w = " " + text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ") + " ", hit = (panel.options || []).filter(o => w.includes(" " + o.toLowerCase() + " ") || w.includes(" " + o.toLowerCase().replace(/s$/, "") + " ")); return hit.length == 1 ? hit[0] : null;
+}
+export function understand(text, panel = null) {
   const t = " " + String(text ?? "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9: ]/g, " ").replace(/\s+/g, " ").trim() + " ", has = r => r.test(t);
   if (t.trim() == "") return null;
   if (has(/ (stop|cancel|quiet|pause) /)) return { do: "stop" };
@@ -33,7 +38,8 @@ export function understand(text) {
   if (has(/ (keys|buttons) /) && has(/ (read|what|which|tell|list) /)) return { do: "keys" };
   if (has(/ (display|screen|clock|readout) | (what does|whats) it say | what time | how much time /)) return { do: "display" };
   if (has(/ (help|what can) /)) return { do: "help" };
-  const s = seconds(t); if (s != null) return s < 1 ? null : s > MAX ? { do: "long" } : { do: "time", goal: asGoal(s) };
+  if (panel?.kind) { const g = choice(t, panel); if (g) return { do: "set", goal: g }; }
+  const s = panel?.kind ? null : seconds(t); if (s != null) return s < 1 ? null : s > MAX ? { do: "long" } : { do: "time", goal: asGoal(s) };
   if (/^ (?:(?:yes|yeah|yep|yup|sure|ok|okay|alright|please|go|go ahead|start|start it|do it|thats right|right|correct) )+$/.test(t)) return { do: "yes" };   // the whole sentence, nothing looser
   return null;
 }

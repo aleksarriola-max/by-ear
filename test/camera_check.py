@@ -15,7 +15,7 @@ class Fake(BaseHTTPRequestHandler):
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["content-length"]))); sys_ = b["messages"][0]["content"]; truth["calls"] += 1; d = truth["display"]; time.sleep(float(SLOW))
         if "grid of small" in sys_: o = {"labels": [truth["panel"]["printed"][k] for k in truth["order"]]}
-        elif "control panel. Words" in sys_: o = truth["panel"]["answer"]
+        elif "photo of an appliance control panel" in sys_: o = truth["panel"]["answer"]
         else: o = {"text": d, "sure": True}
         a = json.dumps({"choices": [{"message": {"content": json.dumps(o)}}], "usage": {"prompt_tokens": 700, "completion_tokens": 40}}).encode(); self.send_response(200); self.end_headers(); self.wfile.write(a)
 if SLOW: fk = ThreadingHTTPServer(("127.0.0.1", 0), Fake); threading.Thread(target=fk.serve_forever, daemon=True).start(); env |= {"NEBIUS_API_KEY": "stand-in", "NEBIUS_URL": f"http://127.0.0.1:{fk.server_port}"}
@@ -38,7 +38,7 @@ try:
             if d != shown[0]:
                 shown[0] = d; truth["display"] = d; pan.wait_for_timeout(130); s = "data:image/jpeg;base64,"+base64.b64encode(pan.screenshot(type="jpeg", quality=80)).decode()
                 cam.evaluate("s => { const i = new Image(); i.onload = () => fake.bg = i; i.src = s; }", s)
-        None if SLOW else cam.select_option("select", M); scene(); cam.wait_for_timeout(300); cam.click("#cam"); cam.wait_for_timeout(9000)
+        None if SLOW else cam.select_option("select", M); scene(); cam.wait_for_timeout(300); GOAL = os.environ.get("GOAL", "2:30"); cam.fill("#goal", GOAL); cam.click("#cam"); cam.wait_for_timeout(9000)
         tip = cam.evaluate("st.tip"); print("frames", cam.evaluate("st.frames"), "finger found at", tip, "really at", cam.evaluate("[fake.x, fake.y]")); cam.screenshot(path=R/"out/cam1.png")
         if not tip: raise SystemExit("no hand found")
         hw = lambda t: (cam.evaluate("t => obey(t)", t), cam.wait_for_timeout(120), cam.inner_text("#w"))[2]
@@ -49,7 +49,7 @@ try:
             def bx_(b): x, y, w_, h_ = b; c = m_(x, y); return [*c, abs(m_(x+w_/2, y)[0]-m_(x-w_/2, y)[0]), abs(m_(x, y+h_/2)[1]-m_(x, y-h_/2)[1])]
             P_ = pan.evaluate("mw.p"); keys = {k: bx_(b) for k, b in P_["keys"].items()}; pr = {k: k for k in keys}
             if SWAP: a, c = P_["clear"], P_["start"]; keys[a], keys[c] = keys[c], keys[a]; pr[a], pr[c] = c, a
-            truth["panel"] = {"printed": pr, "answer": {"display": bx_([.5, .1025, .76, .125]), "keys": [{"name": k, "box": b} for k, b in keys.items()], "cook": P_["cook"], "clear": P_["clear"], "start": P_["start"]}}
+            truth["panel"] = {"printed": pr, "answer": {"display": bx_(P_.get("display") or [.5, .1025, .76, .125]), "keys": [{"name": k, "box": b} for k, b in keys.items()], "machine": P_.get("id", "microwave"), "cook": P_.get("cook"), "clear": P_["clear"], "start": P_["start"], "up": P_.get("up"), "down": P_.get("down"), "next": P_.get("next"), **({"options": P_["options"]} if P_.get("kind") == "pick" else {})}}
             cam.click("#find")
             for _ in range(140):
                 truth["order"] = truth["order"] or cam.evaluate("st.order ?? null"); cam.wait_for_timeout(100)
@@ -74,6 +74,8 @@ try:
                 if q["n"] != told and time.time()-pressed > .5:
                     told = q["n"] 
                     pressed = time.time(); k = press(x, y)
+                    for word, n in (("two times", 2), ("three times", 3), ("four times", 4), ("five times", 5)):
+                        if word in q["w"]: [(cam.wait_for_timeout(300), press(x, y)) for _ in range(n-1)]
                     if SLIP and k == "3": pan.evaluate("mw.press('3')"); SLIP = None; k = "3 twice, a slip"   # the finger bounces once
                     heard.append(f"[{k}]")
             else:

@@ -24,10 +24,14 @@ export class Voice {
   }
 }
 const digits = t => t.replace(":", "").replace(/^0+(?=\d\d)/, "").split("");
+const val = v => /^\d+$/.test(v) ? "n" + v : v;
 // Turns what the guide decided into words
 export function words(s, goal) {
   if (s.say == "move") return [[s.dir + (s.little ? "-" : "")], true];
-  if (s.say == "press") return [[s.key, "press"], true];
+  if (s.say == "press") return [[/^(up|down|left|right)$/i.test(s.key) ? "k-" + s.key.toLowerCase() : s.key, "press", ...(s.times > 1 ? ["x" + s.times] : [])], true];
+  if (s.say == "seen") return [["seen", val(s.value), "put"], true];
+  if (s.say == "now") return [[val(s.value)], true];
+  if (s.say == "confirm" && s.value) return [["says", val(s.value), "start?"], true];
   if (s.say == "wrong") return [["wait", ...digits(s.text), "clear"], true];
   if (s.say == "confirm") return [["says", "goal:" + goal, "start?"], true];
   if (s.say == "running-early") return [["early"], true];

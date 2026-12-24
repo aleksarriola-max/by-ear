@@ -23,9 +23,16 @@
    "target": "all"
   },
   {
+   "what": "Does other machines too",
+   "points": 5,
+   "of": 5,
+   "measured": "1200 of 1200 on a thermostat, a washer and a dishwasher",
+   "target": "99%"
+  },
+  {
    "what": "Works on a panel it never saw",
-   "points": 10,
-   "of": 10,
+   "points": 5,
+   "of": 5,
    "measured": "60 of 60 made-up panels",
    "target": "all"
   },

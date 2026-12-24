@@ -17,7 +17,7 @@ export const server = createServer(async (req, res) => {
       const b = await body(req);
       if (typeof b.image != "string" || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(b.image)) return send(400, { error: "send a JPEG or PNG picture" });
       if (path == "/api/panel") { if (!(b.width > 0 && b.height > 0)) return send(400, { error: "width and height are needed" }); return send(200, await readPanel(b.image, b.width, b.height)); }
-      if (path == "/api/display") return send(200, await readDisplay(b.image));
+      if (path == "/api/display") return send(200, await readDisplay(b.image, b.words === true));
       if (path == "/api/labels") return send(200, await readLabels(b.image));
       return send(404, { error: "not found" });
     }
