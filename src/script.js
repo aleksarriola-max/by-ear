@@ -1,0 +1,11 @@
+// What the tour says. tools/voices.py records it; the tour shows it.
+export const TOUR = [
+  { id: "why", tab: "Why", title: "Flat glass has nothing to feel", by: "", lines: ["Feel the glass on a new microwave. There is nothing there. No buttons, no edges.", "If you can't see, you guess. And if a wrong key goes in, nothing tells you."] },
+  { id: "read", tab: "Read", title: "One picture, every key", by: "Nemotron on Nebius", lines: ["First, the camera takes one picture.", "An A.I. called Nemotron, running on Nebius, finds the display and every key. It says which key starts, and which one clears.", "It doesn't need to know the brand. It reads the panel in front of it."] },
+  { id: "follow", tab: "Follow", title: "Your own device follows your finger", by: "MediaPipe, on your device", lines: ["Now put a finger on the glass.", "Your device follows the fingertip many times a second. The cloud would be too slow for that.", "Only still pictures of the panel and the display go to Nebius."] },
+  { id: "speak", tab: "Speak", title: "One short word at a time", by: "The speaker", lines: ["The speaker says one short thing at a time. Listen."], after: ["The beeps get faster as you get closer. And a new direction cuts off the old one, so you never wait."] },
+  { id: "check", tab: "Check", title: "Every press gets checked", by: "Nemotron, then plain code", lines: ["After every press, the display is read again. Listen to what happens when the finger bounces on the three."], after: ["It never assumes a press worked."] },
+  { id: "ask", tab: "Ask", title: "Nothing starts without a yes", by: "You", lines: ["Now the time is right. But it won't tell you to press Start until you say yes."] },
+  { id: "break", tab: "Break it", title: "Try to break it", by: "Plain code", lines: ["Your turn. Try to break it. Every button runs the real checks.", "Nine of these are caught. One is not, and you should know which."] },
+  { id: "limits", tab: "Not yet", title: "What we haven't proven", by: "", lines: ["Here is what we haven't proven.", "It hasn't touched a real microwave, and no blind person has tried it yet. That comes first, before we say it helps.", "And it is only for microwaves. A stove can burn you."] },
+];

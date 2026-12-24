@@ -4,7 +4,7 @@ HAND.png is a cut-out photo of a real hand (drawn hands are not recognised). Non
 import base64, os, subprocess, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-R = Path(__file__).resolve().parent.parent; (R/"out").mkdir(exist_ok=True); PORT = "8123"; M = os.environ.get("PANEL", "classic"); SLIP = os.environ.get("SLIP"); TX, TY, SC = map(float, sys.argv[2:5])
+R = Path(__file__).resolve().parent.parent; (R/"out").mkdir(exist_ok=True); PORT = "8123"; M = os.environ.get("PANEL", "classic"); SLIP = os.environ.get("SLIP"); TALK = os.environ.get("TALK"); TX, TY, SC = map(float, sys.argv[2:5])
 hand = "data:image/png;base64,"+base64.b64encode(open(sys.argv[1], "rb").read()).decode()
 env = {k: v for k, v in os.environ.items() if k != "NEBIUS_API_KEY"}
 srv = subprocess.Popen(["node", "server/server.js"], cwd=R, env={**env, "PORT": PORT}); time.sleep(1); U = "http://127.0.0.1:"+PORT
@@ -29,6 +29,8 @@ try:
         cam.select_option("select", M); scene(); cam.wait_for_timeout(300); cam.click("#cam"); cam.wait_for_timeout(9000)
         tip = cam.evaluate("st.tip"); print("frames", cam.evaluate("st.frames"), "finger found at", tip, "really at", cam.evaluate("[fake.x, fake.y]")); cam.screenshot(path=R/"out/cam1.png")
         if not tip: raise SystemExit("no hand found")
+        hw = lambda t: (cam.evaluate("t => obey(t)", t), cam.wait_for_timeout(120), cam.inner_text("#w"))[2]
+        if TALK: print("talk:", [(t, hw(t)) for t in ("what does it say", "yes", "hmm soup", "forty five minutes", "cook for one minute")], cam.input_value("#goal"))
         cam.click("#find"); bx = cam.locator("#c").bounding_box()
         for x, y in corners: cam.mouse.click(bx["x"]+x*bx["width"]/1280, bx["y"]+y*bx["height"]/720)
         H = cam.evaluate("st.H"); w = lambda x, y: [(H[0]*x+H[1]*y+H[2])/(H[6]*x+H[7]*y+1), (H[3]*x+H[4]*y+H[5])/(H[6]*x+H[7]*y+1)]
@@ -39,7 +41,8 @@ try:
             if q["f"]: off.append(((q["f"]["x"]-x)**2+(q["f"]["y"]-y)**2)**.5)
             if q["w"] != last: heard.append(q["w"]); last = q["w"]
             if q["done"] == "done": break
-            if q["yes"]: cam.click("#yes")
+            if TALK and len(pan.evaluate("mw.digits")) == 1 and TALK != "2": TALK = "2"; print("talk:", [(t, hw(t)) for t in ("what does it say", "read me the keys", "make it two thirty")]); cam.wait_for_timeout(1500)
+            if q["yes"]: (heard.append("(yes, by voice) " + hw("yes")) if TALK else cam.click("#yes"))
             elif "press." in q["w"]:
                 if time.time()-pressed > 1.6: 
                     pressed = time.time(); k = press(x, y)

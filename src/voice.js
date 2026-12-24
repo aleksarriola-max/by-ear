@@ -7,7 +7,7 @@ export class Voice {
     await Promise.all(Object.entries(this.clips).map(async ([k, [, b]]) => { if (!this.bufs[k]) this.bufs[k] = await this.ctx.decodeAudioData(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer); }));
   }
   get busy() { return !!this.playing || this.queue.length > 0; }
-  say(keys, cut = false, shown = null) { if (cut) this.stop(); this.queue.push(...keys); this.onword(shown ?? keys.map(k => this.clips[k]?.[0] ?? k).join(" ")); if (!this.playing) this.next(); }
+  say(keys, cut = false, shown = null) { if (cut) this.stop(); this.queue.push(...keys); this.onword(shown ?? keys.map(k => this.clips[k]?.[0] ?? k).join(" ").replace(/says [A-Z]/, t => t.toLowerCase())); if (!this.playing) this.next(); }
   stop() { this.queue = []; const p = this.playing; this.playing = null; if (p) { p.onended = null; try { p.stop(); } catch {} } }
   next() {
     const k = this.queue.shift(); this.playing = null;
