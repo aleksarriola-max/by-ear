@@ -1,6 +1,6 @@
 // node --env-file-if-exists=.env server/server.js   then open http://localhost:8080
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { extname, normalize, join } from "node:path"; import { fileURLToPath } from "node:url";
-import { trouble, send as mail, status } from "./partners.js"; import { mode, ready, readPanel, readDisplay, readLabels, readScreen, readLines, spent } from "./nemotron.js";
+import { trouble, send as mail, status, headline, story, paper, notice } from "./partners.js"; import { mode, ready, readPanel, readDisplay, readLabels, readScreen, readLines, spent } from "./nemotron.js";
 const ROOT = fileURLToPath(new URL("..", import.meta.url)), PORT = +(process.env.PORT || 8080), OPEN = ["web", "src", "dist", "vendor"];
 const TYPE = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".woff2": "font/woff2", ".webp": "image/webp", ".glb": "model/gltf-binary", ".mp4": "video/mp4", ".jpg": "image/jpeg", ".png": "image/png" };
 const PAGES = { "/camera": "web/camera.html", "/panel": "web/panel.html" }, hits = new Map(), today = new Map(), APP = "https://appassets.androidplatform.net";   // the page inside the phone app
@@ -25,8 +25,12 @@ export const server = createServer(async (req, res) => {
       const isPic = v => typeof v == "string" && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(v);
       if (path == "/api/trouble") return isPic(b.display) && isPic(b.plate) ? send(200, await trouble(b)) : send(400, { error: "send two JPEG or PNG pictures" });
       if (path == "/api/send") return b.yes === true && typeof b.id == "string" ? send(200, await mail(b.id)) : send(400, { error: "a letter goes out only after a yes" });
+      if (path == "/api/story") return typeof b.headline == "string" && b.headline.length > 9 && b.headline.length < 220 ? send(200, await story(b.headline.replace(/[<>{}\[\]\\\n]/g, " "))) : send(400, { error: "send one headline" });
+      if (path == "/api/paper") return typeof b.outlet == "string" && /^[\p{L}\p{N} .&'-]{3,40}$/u.test(b.outlet) ? send(200, await paper(b.outlet)) : send(400, { error: "send the name of a newspaper" });
+      if (path == "/api/notice") return send(200, notice(b.kind));
       if (typeof b.image != "string" || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(b.image)) return send(400, { error: "send a JPEG or PNG picture" });
       if (path == "/api/panel") { if (!(b.width > 0 && b.height > 0)) return send(400, { error: "width and height are needed" }); return send(200, await readPanel(b.image, b.width, b.height)); }
+      if (path == "/api/read") return send(200, await headline(b.image));
       if (path == "/api/display") return send(200, await readDisplay(b.image, b.words === true, b.lights === true));
       if (path == "/api/screen") return send(200, await readScreen(b.image, b.want));
       if (path == "/api/lines") return send(200, await readLines(b.image));

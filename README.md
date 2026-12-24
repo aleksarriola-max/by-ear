@@ -30,6 +30,21 @@ The stand-in speaks Token Factory's language, takes as long, and can be told to 
 
 With Nemotron on, the kitchen uses it twice: it finds the keys in a photo from the glasses, and before Nora is asked to start, it has to read the same time on the display that the local reader did. Two readers, two methods, one number.
 
+## Read me this
+A phone already reads its own screen to a blind person. Nobody reads them the newspaper on the counter, the television in a waiting room or the headline a friend is holding. Press **Read her the paper** in the kitchen (`npm run rehearse`; the paper and its story are invented).
+
+1. **Nemotron** reads the headline in the glasses' picture. If a word is cut off, it asks to look again.
+2. **Tavily** searches the news, then opens up to five pages about that story, one per site. Code notices when several carry the same text, and counts them as one voice.
+3. **Nemotron** tells it in a few lines. Each line carries the exact words it rests on. Code throws a line out if those words aren't on the page, if a number or a name isn't there, or if a "not" got lost. If too much is thrown out, it goes back once with the reasons.
+4. If two papers can't both be right, By Ear says so and reads both.
+5. "What else is in this paper?" makes **Tavily** walk through the paper's own website and bring back today's stories to choose from.
+
+## Looking after the glasses
+Dirty lenses are why a guide goes quiet. `src/lens.js` runs on the phone, with no internet and in about a millisecond a picture.
+- **A smudge:** when the head turns, the world moves across the lens and a smudge doesn't. By Ear compares the same thing seen through two places of the lens, so a plain table isn't taken for dirt. In the 3D kitchen it found four smudges in 1.1 to 1.4 seconds and raised no alarm in 18 seconds with a clean lens. It needs the head to move, and it hasn't seen a real smudge yet.
+- **Covered, or gone:** no picture for 2.5 seconds and the phone says "I lost your glasses. Don't press anything."
+- If that doesn't help, she can have **Composio** write to one person, after a yes.
+
 ## When the machine breaks
 A display says H97. A blind person can't read the code, the label inside the door, or the manual. By Ear does all three in one go. Press **What if the microwave breaks?** in the kitchen (`npm run rehearse` shows it without any key).
 
