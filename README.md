@@ -1,10 +1,37 @@
 # By Ear
 
-**Use a flat-glass machine you cannot see.** A camera watches your finger, a voice moves it to the right key, and after every press By Ear looks at the display to check what the machine really did.
+![Nora's kitchen. Beside it, what her glasses see: the program has found her finger and reads 0:03 on the display.](docs/cover.jpg)
 
-Flat glass has no edges to feel. Other tools help you find a key. By Ear also catches the moment the wrong time went in:
+**Nora can't see the buttons. Her glasses can.** By Ear runs on camera glasses. It watches a blind person's finger on flat glass, tells it where to go, and checks the display after every press.
 
-> "Three. Press." *(the finger bounces)* "Wait. It says 2:33. Let's clear it."
+> "Two. Press." *(the finger slips)* "Wait. It says 0:03. Let's clear it."
+
+```
+npm start        # Node 22.9 or newer, nothing to install
+```
+Open http://localhost:8080, press **Help Nora make dinner**, then **Make her press the wrong key**.
+
+## For judges: two minutes
+1. **Start it.** The card on the right is the picture from Nora's glasses. The white dots are a hand detector finding her finger in that picture. Nothing tells it where the hand is.
+2. **Make her slip.** The display is read from the same picture, so By Ear notices, says what it says, and sends her to clear it.
+3. **Take her hand.** Drag on the microwave's glass and tap to press. Try to get a wrong time past it.
+4. **Say yes.** It never starts anything on its own.
+
+Watch the film: [`docs/by-ear-film.mp4`](docs/by-ear-film.mp4). Then turn off the lights and [play it yourself](http://localhost:8080/web/game.html).
+
+## Is this really running on glasses?
+Not on a pair we can hold: we don't own any. This is what we did instead.
+
+| Piece | Status |
+| --- | --- |
+| The kitchen, Nora and the light | Modelled in code in Blender (`blender/`) |
+| Finding the finger, following the panel, reading the digits, guiding, noticing the slip | **Real program**, working from the glasses' picture only |
+| Where the keys are | From the scene, standing in for Nemotron until the Nebius key arrives |
+| Android app for camera glasses (`android/`) | Written against Meta's Wearables Device Access Toolkit 1.2.0. Has a test for the toolkit's own simulated glasses. **Not compiled or run yet** |
+| The page inside that app | **Finished the dinner** from a recorded video of what the glasses see, played in real time in a desktop browser: it caught the slip, and found the finger in 911 of 960 pictures. `python3 tools/glasses_check.py` |
+| A real pair, a real microwave, a blind person | **Not yet** |
+
+The voice goes to whatever Bluetooth speaker the phone is using. On camera glasses with speakers, that is the glasses.
 
 ## What it can do
 | Use | You say | What is different about it |
@@ -31,7 +58,8 @@ npm start
 
 | Open | What it is |
 | --- | --- |
-| http://localhost:8080 | The game, and **Hear how it works**: a two-minute spoken tour where you can attack the safety checks. No camera, no key. |
+| http://localhost:8080 | Nora's kitchen in 3D |
+| http://localhost:8080/web/game.html | The game, and **Hear how it works**: a two-minute spoken tour where you can attack the safety checks. No camera, no key. |
 | http://localhost:8080/panel | A practice microwave that works, for a second screen |
 | http://localhost:8080/camera | Camera mode: point your webcam at the practice microwave |
 

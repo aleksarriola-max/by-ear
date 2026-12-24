@@ -1,0 +1,86 @@
+package org.byear.glasses
+
+import android.Manifest.permission.BLUETOOTH_CONNECT
+import android.annotation.SuppressLint
+import android.net.Uri
+import android.os.Bundle
+import android.util.Log
+import android.view.WindowManager
+import android.webkit.JavascriptInterface
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
+import androidx.lifecycle.lifecycleScope
+import androidx.webkit.WebViewAssetLoader
+import androidx.webkit.WebViewClientCompat
+import com.meta.wearable.dat.core.Wearables
+import com.meta.wearable.dat.core.types.Permission
+import com.meta.wearable.dat.core.types.PermissionStatus
+import com.meta.wearable.dat.core.types.RegistrationState
+import java.util.concurrent.CopyOnWriteArrayList
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.launch
+
+/**
+ * By Ear on camera glasses. The glasses send pictures, the page in web/glasses.html decides what to say, and the
+ * phone plays it through the connected Bluetooth speaker, which is the pair of glasses.
+ */
+class MainActivity : ComponentActivity() {
+  /** Everything the guide has said, for the test. */
+  val said = CopyOnWriteArrayList<String>()
+  lateinit var page: WebView
+  private val asked = Channel<Unit>(Channel.CONFLATED)
+  private val glasses by lazy { Glasses(lifecycleScope) { Log.w("ByEar", it) } }
+
+  private val phonePermission = registerForActivityResult(RequestMultiplePermissions()) { answer ->
+    if (answer[BLUETOOTH_CONNECT] != false) { Wearables.initialize(this); connect() }
+  }
+  private val cameraPermission = registerForActivityResult(Wearables.RequestPermissionContract()) { answer ->
+    answer.onSuccess { if (it == PermissionStatus.Granted) start() }
+  }
+
+  @SuppressLint("SetJavaScriptEnabled")
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    val files = WebViewAssetLoader.Builder().addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this)).build()
+    page = WebView(this).apply {
+      settings.javaScriptEnabled = true
+      settings.mediaPlaybackRequiresUserGesture = false // the first words come before any tap
+      webViewClient = object : WebViewClientCompat() {
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) = files.shouldInterceptRequest(request.url)
+        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = request.url.host != "appassets.androidplatform.net"
+      }
+      addJavascriptInterface(Bridge(), "Android")
+    }
+    setContentView(page)
+    page.loadUrl("https://appassets.androidplatform.net/web/glasses.html?server=" + Uri.encode(BuildConfig.SERVER))
+    // One picture at a time: the next goes in when the page says it has finished with the last.
+    lifecycleScope.launch { while (true) { asked.receive(); val picture = glasses.pictures.receive(); page.evaluateJavascript("frame('$picture')", null) } }
+    phonePermission.launch(arrayOf(BLUETOOTH_CONNECT))
+  }
+
+  private fun connect() {
+    lifecycleScope.launch {
+      Wearables.registrationState.collect { state -> if (state == RegistrationState.REGISTERED) openCamera() else Log.i("ByEar", "glasses: $state") }
+    }
+    if (Wearables.registrationState.value != RegistrationState.REGISTERED) Wearables.startRegistration(this)
+  }
+
+  private var started = false
+  private fun start() { if (!started) { started = true; glasses.keepOpen() } }
+
+  private fun openCamera() {
+    lifecycleScope.launch {
+      Wearables.checkPermissionStatus(Permission.CAMERA).onSuccess { if (it == PermissionStatus.Granted) start() else cameraPermission.launch(Permission.CAMERA) }
+    }
+  }
+
+  override fun onDestroy() { glasses.close(); page.destroy(); super.onDestroy() }
+
+  inner class Bridge {
+    @JavascriptInterface fun ready() { asked.trySend(Unit) }
+    @JavascriptInterface fun said(what: String) { said += what; Log.i("ByEar", "said $what") }
+  }
+}

@@ -3,3 +3,5 @@
 !.env.example
 out/
 node_modules/
+dist/site/
+__pycache__/
