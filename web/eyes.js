@@ -1,8 +1,5 @@
 // By Ear's own eyes, working only from the picture the glasses send: finds the fingertip, follows the panel, reads the digits.
-import { FilesetResolver, HandLandmarker } from "../vendor/vision/vision_bundle.mjs"; import { Tracker, gray, WIDE } from "../src/track.js"; import { readSeven } from "./seven.js";
-export function homography(p) { const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = p, a = x1 - x2, b = x3 - x2, c = x0 - x1 + x2 - x3, d = y1 - y2, e = y3 - y2, f = y0 - y1 + y2 - y3, z = a * e - b * d, G = (c * e - b * f) / z, h = (a * f - c * d) / z; return [x1 - x0 + G * x1, x3 - x0 + h * x3, x0, y1 - y0 + G * y1, y3 - y0 + h * y3, y0, G, h, 1]; }
-export const inv = m => { const [a, b, c, d, e, f, G, h, i] = m; return [e * i - f * h, c * h - b * i, b * f - c * e, f * G - d * i, a * i - c * G, c * d - a * f, d * h - e * G, b * G - a * h, a * e - b * d]; };
-export const map = (m, x, y) => { const w = m[6] * x + m[7] * y + m[8]; return [(m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w]; };
+import { FilesetResolver, HandLandmarker } from "../vendor/vision/vision_bundle.mjs"; import { Tracker, gray, WIDE } from "../src/track.js"; import { homography, inv, map } from "../src/plane.js"; import { readSeven } from "./seven.js";
 const mul = (A, B) => [0, 3, 6].flatMap(i => [0, 1, 2].map(j => A[i] * B[j] + A[i + 1] * B[j + 3] + A[i + 2] * B[j + 6]));
 export class Eyes {
   constructor(cv) { this.cv = cv; this.sq = document.createElement("canvas"); this.sm = document.createElement("canvas"); this.look = 0; this.box = null; this.tip = null; this.frames = 0; this.ms = 0; }
@@ -18,7 +15,8 @@ export class Eyes {
     if (this.track) { this.track.update(this.pixels()); this.place(); } this.ms = performance.now() - t0; return this.tip;
   }
   get finger() { if (!this.tip || !this.Hi) return null; const [x, y] = map(this.Hi, this.tip.x, this.tip.y); return { x, y }; }
-  read() { const [bx, by, bw, bh] = this.display, W = 220, H = Math.round(W * bh * this.ratio / bw), out = new Uint8ClampedArray(W * H * 4), g = this.cv.getContext("2d", { willReadFrequently: true }), P = [[bx - bw / 2, by - bh / 2], [bx + bw / 2, by - bh / 2], [bx + bw / 2, by + bh / 2], [bx - bw / 2, by + bh / 2]].map(p => map(this.H, ...p)), x0 = Math.max(0, Math.floor(Math.min(...P.map(p => p[0]))) - 2), y0 = Math.max(0, Math.floor(Math.min(...P.map(p => p[1]))) - 2), w = Math.ceil(Math.max(...P.map(p => p[0]))) + 3 - x0, h = Math.ceil(Math.max(...P.map(p => p[1]))) + 3 - y0; if (w < 8 || h < 8) return null; const d = g.getImageData(x0, y0, w, h).data;
+  read() { const [bx, by, bw, bh] = this.display, W = 220, H = Math.round(W * bh * this.ratio / bw), out = new Uint8ClampedArray(W * H * 4).fill(255), g = this.cv.getContext("2d", { willReadFrequently: true }), P = [[bx - bw / 2, by - bh / 2], [bx + bw / 2, by - bh / 2], [bx + bw / 2, by + bh / 2], [bx - bw / 2, by + bh / 2]].map(p => map(this.H, ...p)), x0 = Math.max(0, Math.floor(Math.min(...P.map(p => p[0]))) - 2), y0 = Math.max(0, Math.floor(Math.min(...P.map(p => p[1]))) - 2), w = Math.ceil(Math.max(...P.map(p => p[0]))) + 3 - x0, h = Math.ceil(Math.max(...P.map(p => p[1]))) + 3 - y0; if (w < 8 || h < 8) return null; const d = g.getImageData(x0, y0, w, h).data;
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const [X, Y] = map(this.H, bx - bw / 2 + bw * (i + .5) / W, by - bh / 2 + bh * (j + .5) / H), u = Math.min(w - 2, Math.max(0, X - x0)), v = Math.min(h - 2, Math.max(0, Y - y0)), a = u | 0, b = v | 0, s = u - a, t = v - b; for (let c = 0; c < 3; c++) { const q = (b * w + a) * 4 + c; out[(j * W + i) * 4 + c] = d[q] * (1 - s) * (1 - t) + d[q + 4] * s * (1 - t) + d[q + w * 4] * (1 - s) * t + d[q + w * 4 + 4] * s * t; } }
     this.crop = [out, W, H]; return readSeven(out, W, H); }
 }
+export { map };

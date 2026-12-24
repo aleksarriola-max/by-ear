@@ -28,6 +28,8 @@ The stand-in speaks Token Factory's language, takes as long, and can be told to 
 
 **Real calls are off until you turn them on.** A key in `.env` spends nothing without `NEBIUS_LIVE=yes`. Then there is a total limit, a daily one and one per visitor. The cost is set aside before each call, survives a restart, and the same picture is never paid for twice.
 
+With Nemotron on, the kitchen uses it twice: it finds the keys in a photo from the glasses, and before Nora is asked to start, it has to read the same time on the display that the local reader did. Two readers, two methods, one number.
+
 ## Is this really running on glasses?
 On simulated ones, yes. We don't own a pair, so this is what we could prove without one.
 
