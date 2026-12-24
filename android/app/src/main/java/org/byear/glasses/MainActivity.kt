@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
   val said = CopyOnWriteArrayList<String>()
   lateinit var page: WebView
   private val asked = Channel<Unit>(Channel.CONFLATED)
-  private val glasses by lazy { Glasses(lifecycleScope) { Log.w("ByEar", it) } }
+  private val glasses: Glasses by lazy { MetaGlasses(lifecycleScope) { Log.w("ByEar", it) } }
 
   private val phonePermission = registerForActivityResult(RequestMultiplePermissions()) { answer ->
     if (answer[BLUETOOTH_CONNECT] != false) { Wearables.initialize(this); connect() }

@@ -1,6 +1,6 @@
 // The first real calls: is the model there, does it take a picture, and does it take a clip? npm run first-contact
 import { readFileSync, writeFileSync } from "node:fs"; import { ask, readDisplay, readPanel, ready, spent } from "../server/nemotron.js";
-if (!ready()) { console.log("There is no key yet. Copy .env.example to .env, paste the Nebius key after NEBIUS_API_KEY= and run this again."); process.exit(1); }
+if (!ready()) { console.log(process.env.NEBIUS_API_KEY ? "The key is there. Real calls are still off: set NEBIUS_LIVE=yes in .env and run this again. It costs about one cent." : "There is no key yet. Copy .env.example to .env, paste the Nebius key after NEBIUS_API_KEY= and run this again."); process.exit(1); }
 const T = JSON.parse(readFileSync("bench/truth.json")), url = (f, t) => `data:${t};base64,` + readFileSync("bench/img/" + f).toString("base64"), out = { at: new Date().toISOString(), model: process.env.NEMOTRON_MODEL || "nvidia/Nemotron-3.5-Super-VL", steps: [] };
 async function step(name, f) { let r; try { r = { name, answered: true, ...await f() }; } catch (e) { r = { name, answered: false, error: e.message.slice(0, 300) }; } out.steps.push(r); console.log(`${!r.answered ? "NO ANSWER" : r.right ? "RIGHT    " : "WRONG    "} ${name}${r.ms ? `  ${r.ms} ms` : ""}\n          ${r.error || r.said}`); }
 const d = T.displays.find(x => x.how == "front" && x.text == "2:30"), hid = T.displays.find(x => x.how == "hidden"), p = T.panels[0];

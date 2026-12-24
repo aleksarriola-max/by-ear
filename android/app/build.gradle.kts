@@ -2,7 +2,7 @@ plugins { id("com.android.application") }
 
 // The app carries the same files the website runs: no second copy of the guide to keep in step.
 val pages = tasks.register<Sync>("pages") {
-    from(rootDir.resolve("..")) { include("web/glasses.html", "web/eyes.js", "web/seven.js", "web/voice.json", "web/fonts/**", "src/**", "vendor/vision/**") }
+    from(rootDir.resolve("..")) { include("web/glasses.html", "web/eyes.js", "web/find.js", "web/seven.js", "web/voice.json", "web/fonts/**", "src/**", "vendor/vision/**") }
     into(layout.buildDirectory.dir("pages"))
 }
 

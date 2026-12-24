@@ -1,9 +1,9 @@
 # Judge's guide
 
-**Only 90 seconds?** `npm start`, open http://localhost:8080, press **Help Nora make dinner**, then **Make her press the wrong key**. No account, no key, nothing to install.
+**Only 90 seconds?** `npm start`, open http://localhost:8080, press **Turn off the lights and try it**. Try to set 2:30 without seeing the keys. Then press **Now with By Ear**. No account, no key, nothing to install.
 
 **Four minutes**
-1. **Break it for her** (30 seconds). While she is typing, press *Make her press the wrong key*. By Ear reads the display in the glasses' picture and says what went in.
+1. **Break it for her** (30 seconds). Press *Watch Nora do it*. While she is typing, press *Make her press the wrong key*. By Ear reads the display in the glasses' picture and says what went in.
 2. **Take her hand** (60 seconds). Drag on the microwave's glass and tap to press. Try to start it with a wrong time.
 3. **Do it blind** (90 seconds). Open *Play it in the dark*, close your eyes, and make dinner by voice.
 4. **Attack the guardrails** (60 seconds). In the game, *Hear how it works* ends with ten attacks. Nine are caught. One gets through, and we show you which.

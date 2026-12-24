@@ -9,15 +9,24 @@
 ```
 npm start        # Node 22.9 or newer, nothing to install
 ```
-Open http://localhost:8080, press **Help Nora make dinner**, then **Make her press the wrong key**.
+Open http://localhost:8080, press **Turn off the lights and try it**. You get a microwave you can't see, first alone, then with By Ear.
 
 ## For judges: two minutes
-1. **Start it.** The card on the right is the picture from Nora's glasses. The white dots are a hand detector finding her finger in that picture. Nothing tells it where the hand is.
-2. **Make her slip.** The display is read from the same picture, so By Ear notices, says what it says, and sends her to clear it.
-3. **Take her hand.** Drag on the microwave's glass and tap to press. Try to get a wrong time past it.
-4. **Say yes.** It never starts anything on its own.
+1. **Try it in the dark.** Set 2:30 without seeing the keys. Then do it again with By Ear.
+2. **Watch Nora do it.** The card on the right is the picture from Nora's glasses. The white dots are a hand detector finding her finger in that picture. Nothing tells it where the hand is.
+3. **Make her slip.** The display is read from the same picture, so By Ear notices, says what it says, and sends her to clear it.
+4. **Take her hand.** Drag on the microwave's glass and tap to press. Try to get a wrong time past it.
+5. **Say yes.** It never starts anything on its own.
 
 Watch the film: [`docs/by-ear-film.mp4`](docs/by-ear-film.mp4). Then turn off the lights and [play it yourself](http://localhost:8080/web/game.html).
+
+## Rehearse it for free
+```
+npm run rehearse     # the whole app with a stand-in where Nemotron will be: no key, no internet, no credits
+```
+The stand-in speaks Token Factory's language, takes as long, and can be told to fail. It can't see: the page tells it the truth, and it answers from that, a little off. So a rehearsal proves everything **around** Nemotron and says nothing about how well Nemotron reads.
+
+**Real calls are off until you turn them on.** A key in `.env` spends nothing without `NEBIUS_LIVE=yes`. Then there is a total limit, a daily one and one per visitor. The cost is set aside before each call, survives a restart, and the same picture is never paid for twice.
 
 ## Is this really running on glasses?
 On simulated ones, yes. We don't own a pair, so this is what we could prove without one.
@@ -33,7 +42,7 @@ On simulated ones, yes. We don't own a pair, so this is what we could prove with
 
 The simulator is slow (about one picture a second) and has no speaker, so the test checks what By Ear decided to say, not the sound. On a phone the voice goes to the connected Bluetooth speaker, which should be the glasses. We haven't heard that yet.
 
-By Ear is not made, sponsored or endorsed by Meta. The MIT license covers our code only. More in the [judge's guide](JUDGE.md).
+By Ear is a free app for glasses people already own, and it isn't tied to one brand: [which glasses?](docs/any-glasses.md) It is not made, sponsored or endorsed by Meta. The MIT license covers our code only. More in the [judge's guide](JUDGE.md).
 
 ## What it can do
 | Use | You say | What is different about it |
