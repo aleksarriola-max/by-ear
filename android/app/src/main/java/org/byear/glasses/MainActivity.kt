@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
       addJavascriptInterface(Bridge(), "Android")
     }
     setContentView(page)
-    page.loadUrl("https://appassets.androidplatform.net/web/glasses.html?server=" + Uri.encode(BuildConfig.SERVER))
+    page.loadUrl("https://appassets.androidplatform.net/web/glasses.html?server=" + Uri.encode(BuildConfig.SERVER) + if (intent.getBooleanExtra("cpu", false)) "&cpu" else "") // a phone without a graphics chip
     // One picture at a time: the next goes in when the page says it has finished with the last.
     lifecycleScope.launch { while (true) { asked.receive(); val picture = glasses.pictures.receive(); page.evaluateJavascript("frame('$picture')", null) } }
     phonePermission.launch(arrayOf(BLUETOOTH_CONNECT))

@@ -1,5 +1,6 @@
 package org.byear.glasses
 
+import android.content.Intent
 import android.net.Uri
 import android.util.Log
 import androidx.test.core.app.ActivityScenario
@@ -40,17 +41,18 @@ class GlassesTest {
   private fun js(activity: ActivityScenario<MainActivity>, code: String): String {
     val done = CountDownLatch(1); var answer = ""
     activity.onActivity { it.page.evaluateJavascript(code) { value -> answer = value; done.countDown() } }
-    assertTrue("the page did not answer", done.await(20, TimeUnit.SECONDS)); return answer
+    assertTrue("the page did not answer", done.await(60, TimeUnit.SECONDS)); return answer
   }
 
   private fun waitFor(what: String, seconds: Int, test: () -> Boolean) {
     val end = System.currentTimeMillis() + seconds * 1000L
-    while (!test()) { assertTrue("waited $seconds s for $what", System.currentTimeMillis() < end); Thread.sleep(200) }
+    while (!test()) { assertTrue("waited $seconds s for $what", System.currentTimeMillis() < end); Thread.sleep(500) }
+    Log.i("ByEar", "got $what")
   }
 
   @Test fun itGuidesFromWhatTheGlassesSee() {
     val scene = file("glasses.json").readText()
-    ActivityScenario.launch(MainActivity::class.java).use { activity ->
+    ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).putExtra("cpu", true)).use { activity ->
       waitFor("the page", 90) { js(activity, "!!(window.st && st.ready)") == "true" }
       js(activity, "st.rehearse($scene, 504); setInterval(() => { const b = document.getElementById('yes'); if (!b.hidden) b.click(); }, 300)")
       glasses.powerOn(); glasses.unfold(); glasses.don() // only now does the video start
