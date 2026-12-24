@@ -38,7 +38,7 @@ On simulated ones, yes. We don't own a pair, so this is what we could prove with
 | The kitchen, Nora and the light | Modelled in code in Blender (`blender/`) |
 | Finding the finger, following the panel, reading the digits, guiding, noticing the slip | **Real program**, working from the glasses' picture only |
 | Where the keys are | From the scene, standing in for Nemotron until the Nebius key arrives |
-| Android app for camera glasses (`android/`), built on Meta's Wearables Device Access Toolkit 1.2.0 | **Passed on the toolkit's own simulated glasses** on 24 December 2026, with a video of the 3D kitchen as their camera. It found the finger in 46 of 48 pictures, caught the wrong key, and got the right time running. [What it said, second by second](docs/glasses-run.txt) |
+| Android app for camera glasses (`android/`), built on Meta's Wearables Device Access Toolkit 1.2.0 | **Passed on the toolkit's own simulated glasses** on 24 December 2026, with a video of the 3D kitchen as their camera. In the latest run it found the finger in 75 of 76 pictures, caught the wrong key, and got the right time running. [What it said, second by second](docs/glasses-run.txt) |
 | The page inside that app | **Finished the dinner** from a recorded video of what the glasses see, played in real time in a desktop browser: it caught the slip, and found the finger in 911 of 960 pictures. `python3 tools/glasses_check.py` |
 | A real pair, a real microwave, a blind person | **Not yet** |
 

@@ -1,42 +1,45 @@
-12-24 06:23:33.300  glasses: REGISTERED
-12-24 06:23:33.441  no glasses yet: All discovered devices are powered off or disconnected
-12-24 06:23:35.663  no glasses yet: All discovered devices are powered off or disconnected
-12-24 06:23:37.186  no glasses yet: All discovered devices are powered off or disconnected
-12-24 06:23:38.704  no glasses yet: All discovered devices are powered off or disconnected
-12-24 06:23:40.216  no glasses yet: All discovered devices are powered off or disconnected
-12-24 06:23:41.732  no glasses yet: All discovered devices are powered off or disconnected
-12-24 06:23:42.915  got the page
-12-24 06:23:43.273  camera permission: Granted
-12-24 06:23:43.315  session: IDLE
-12-24 06:23:43.322  session: STARTING
-12-24 06:23:43.387  session: STARTED
-12-24 06:23:43.481  camera: STOPPED
-12-24 06:23:43.577  camera: STARTING
-12-24 06:23:44.207  camera: STREAMING
-12-24 06:23:52.810  said ready
-12-24 06:23:54.682  got pictures from the glasses
-12-24 06:23:56.957  said moveup
-12-24 06:23:57.877  said ok
-12-24 06:23:59.243  said moveleft
-12-24 06:23:59.284  got the finger
-12-24 06:24:00.960  said wrong
-12-24 06:24:05.738  said pressStop
-12-24 06:24:07.346  said cleared
-12-24 06:24:09.560  said moveup
-12-24 06:24:10.772  said pressTime Cook
-12-24 06:24:11.200  said ok
-12-24 06:24:11.204  said movedown
-12-24 06:24:12.017  said moveright
-12-24 06:24:14.187  said press2
-12-24 06:24:14.975  said ok
-12-24 06:24:14.977  said moveright
-12-24 06:24:15.805  said press3
-12-24 06:24:16.348  said ok
-12-24 06:24:16.350  said movedown
-12-24 06:24:19.125  said movedown
-12-24 06:24:20.291  said confirm
-12-24 06:24:20.450  got the right time on the display
-12-24 06:24:23.875  said pressStart
-12-24 06:24:24.624  said running
-12-24 06:24:25.003  got the microwave to start
-12-24 06:24:25.339  RESULT frames 48 finger 46 readings 48 said [ready, moveup, ok, moveleft, wrong, pressStop, cleared, moveup, pressTime Cook, ok, movedown, moveright, press2, ok, moveright, press3, ok, movedown, movedown, confirm, pressStart, running]
+12-24 21:22:31.427  glasses: REGISTERED
+12-24 21:22:31.462  no glasses yet: All discovered devices are powered off or disconnected
+12-24 21:22:33.311  no glasses yet: All discovered devices are powered off or disconnected
+12-24 21:22:34.834  no glasses yet: All discovered devices are powered off or disconnected
+12-24 21:22:36.365  no glasses yet: All discovered devices are powered off or disconnected
+12-24 21:22:37.813  got the page
+12-24 21:22:37.929  camera permission: Granted
+12-24 21:22:37.947  session: IDLE
+12-24 21:22:37.949  session: STARTING
+12-24 21:22:38.046  session: STARTED
+12-24 21:22:38.072  camera: STOPPED
+12-24 21:22:38.097  camera: STARTING
+12-24 21:22:38.478  camera: STREAMING
+12-24 21:22:44.697  said ready
+12-24 21:22:45.666  got pictures from the glasses
+12-24 21:22:47.256  got the finger
+12-24 21:22:48.395  said moveleft
+12-24 21:22:49.346  said pressTime Cook
+12-24 21:22:49.589  said ok
+12-24 21:22:49.602  said movedown
+12-24 21:22:50.375  said moveright
+12-24 21:22:51.072  said press2
+12-24 21:22:52.652  said wrong
+12-24 21:22:56.577  said moveleft
+12-24 21:22:58.457  said moveleft
+12-24 21:22:59.913  said pressStop
+12-24 21:23:01.161  said cleared
+12-24 21:23:03.009  said moveup
+12-24 21:23:04.891  said pressTime Cook
+12-24 21:23:05.576  said ok
+12-24 21:23:05.576  said movedown
+12-24 21:23:06.932  said moveright
+12-24 21:23:07.366  said press2
+12-24 21:23:07.697  said ok
+12-24 21:23:07.700  said moveright
+12-24 21:23:08.659  said press3
+12-24 21:23:09.736  said ok
+12-24 21:23:09.743  said movedown
+12-24 21:23:11.723  said movedown
+12-24 21:23:14.094  said confirm
+12-24 21:23:14.473  got the right time on the display
+12-24 21:23:17.835  said pressStart
+12-24 21:23:18.949  said running
+12-24 21:23:19.167  got the microwave to start
+12-24 21:23:20.082  RESULT frames 76 finger 75 readings 77 said [ready, moveleft, pressTime Cook, ok, movedown, moveright, press2, wrong, moveleft, moveleft, pressStop, cleared, moveup, pressTime Cook, ok, movedown, moveright, press2, ok, moveright, press3, ok, movedown, movedown, confirm, pressStart, running]
