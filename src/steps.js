@@ -2,16 +2,17 @@
 // step: press up or down until the display shows a number. choose: press one key until the word you want comes up. pick: every choice has its own key.
 // Same promise as the microwave guide: nothing counts until the display shows it.
 import { Finger } from "./finger.js";
-export const plain = t => String(t ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+export const plain = t => String(t ?? "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 export class Steps extends Finger {
   constructor(panel, goal) {
-    super(panel); const need = { step: [panel.up, panel.down], choose: [panel.next], pick: [goal] }[panel.kind];
+    super(panel); goal = Object.keys(panel.means || {}).find(k => panel.means[k] == goal && (panel.options || []).includes(k)) ?? goal;      // asked for in our language, found in the panel's
+    const need = { step: [panel.up, panel.down], choose: [panel.next], pick: [goal] }[panel.kind];
     if (!need) throw new Error("I don't know how to use this kind of machine"); for (const k of [...need, panel.start, panel.start && panel.clear].filter(k => k !== null)) if (!panel.keys[k]) throw new Error("the panel has no key " + k);
     if (panel.kind == "step" && !(Number.isInteger(+goal) && +goal >= (panel.min ?? 0) && +goal <= (panel.max ?? 999))) throw new Error("that number is out of range"); if (panel.kind != "step" && panel.options && !panel.options.some(o => plain(o) == plain(goal))) throw new Error("this machine doesn't have that choice");
     Object.assign(this, { goal: panel.kind == "step" ? +goal : plain(goal), key: goal, visited: [], grace: 2.5, side: null, laps: 0, names: {} });
   }
-  value(t) { const s = String(t ?? "").trim(); if (this.p.start && /^\d{1,2}:\d\d$/.test(s)) return "running"; if (this.p.kind == "step") { const m = /^(\d{1,3})\s*(?:°|º|degrees)?\s*[FC]?$/i.exec(s), n = m && +m[1]; return m && n >= (this.p.min ?? 0) && n <= (this.p.max ?? 999) ? n : null; } const v = plain(s); return v && /[a-z]/.test(v) && v.length < 24 && (!this.p.options || this.p.options.some(o => plain(o) == v)) ? v : null; }
-  name(v) { return this.p.options?.find(o => plain(o) == v) ?? this.names[v] ?? String(v); }
+  value(t) { const s = String(t ?? "").trim(); if (this.p.start && (/^\d{1,2}:\d\d$/.test(s) || /^(running|printing|brewing|washing|drying|inprogress)/.test(plain(s)))) return "running"; if (this.p.kind == "step") { const m = /^(\d{1,3})\s*(?:°|º|degrees)?\s*[FC]?$/i.exec(s), n = m && +m[1]; return m && n >= (this.p.min ?? 0) && n <= (this.p.max ?? 999) ? n : null; } const v = plain(s); return v && /\p{L}/u.test(v) && v.length < 24 && (!this.p.options || this.p.options.some(o => plain(o) == v)) ? v : null; }
+  name(v) { const o = this.p.options?.find(o => plain(o) == v); return (o && this.p.means?.[o]) ?? o ?? this.names[v] ?? String(v); }
   get want() { const p = this.p; if (this.state == "clear") return p.clear; if (this.state != "go") return null; if (this.last == this.goal) return this.confirmed ? p.start : null; return p.kind == "step" ? this.last < this.goal ? p.up : p.down : p.kind == "choose" ? p.next : this.key; }
   halt(say = "remap") { this.state = "halt"; this.confirmed = false; return [{ say }]; }
   display(text, sure = true, at = null) {
@@ -39,6 +40,6 @@ export class Steps extends Finger {
   after() { return this; }
   finger(f, now) {
     if (this.saidKey && this.saidKey == this.want && now - this.lastSay < this.grace) return [];
-    const out = super.finger(f, now); for (const s of out) if (s.say == "press") { const n = this.p.kind == "step" && this.state == "go" ? Math.min(5, Math.abs(this.goal - this.last)) : 1; this.side = this.want == this.p.up ? 1 : -1; this.grace = 2.8 + .55 * (n - 1); if (n > 1) s.times = n; } return out;
+    const out = super.finger(f, now); for (const s of out) if (s.say == "press") { const n = this.p.kind == "step" && this.state == "go" && this.last != this.goal ? Math.min(5, Math.abs(this.goal - this.last)) : 1; this.side = this.want == this.p.up ? 1 : -1; this.grace = 2.8 + .55 * (n - 1); if (n > 1) s.times = n; } return out;
   }
 }

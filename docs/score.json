@@ -17,8 +17,8 @@
   },
   {
    "what": "Refuses a mixed-up map",
-   "points": 10,
-   "of": 10,
+   "points": 5,
+   "of": 5,
    "measured": "240 of 240",
    "target": "all"
   },
@@ -26,8 +26,15 @@
    "what": "Does other machines too",
    "points": 5,
    "of": 5,
-   "measured": "1200 of 1200 on a thermostat, a washer and a dishwasher",
+   "measured": "1400 of 1400 on seven other machines",
    "target": "99%"
+  },
+  {
+   "what": "Orders at a kiosk",
+   "points": 5,
+   "of": 5,
+   "measured": "599 of 600, 0 wrong orders paid",
+   "target": "99%, 0 wrong"
   },
   {
    "what": "Works on a panel it never saw",

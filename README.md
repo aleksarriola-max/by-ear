@@ -6,15 +6,21 @@ Flat glass has no edges to feel. Other tools help you find a key. By Ear also ca
 
 > "Three. Press." *(the finger bounces)* "Wait. It says 2:33. Let's clear it."
 
-## Four machines, four ways of using a panel
-| Machine | What you say | What it does |
+## What it can do
+| Use | You say | What is different about it |
 | --- | --- | --- |
 | Microwave | "Two minutes thirty" | Types the time, digit by digit |
-| Thermostat | "Set it to seventy two" | "Warmer. Press. Five times." Then it reads the number and corrects |
+| **Café kiosk** | "Large coffee, no sugar" | Every touch brings a new screen. It undoes wrong touches, turns down the cookie, reads the order back and names anything you did not ask for |
+| Thermostat, office printer | "Seventy two", "Twelve" | "Warmer. Press. Five times." Then it reads the number and corrects |
 | Washing machine | "Delicate" | Presses one key until the cycle comes up, and reads each one aloud |
-| Dishwasher | "Quick" | Finds that cycle's own key |
+| Dryer with lights | "Towels" | No words on a display, only which light is on |
+| Dishwasher, coffee machine | "Quick", "Espresso" | Finds that choice's own key |
+| Washer in Japanese | "Delicate" | Says what each key means. Useful to people who can see, too |
+| Just read it | | Reads a scale, a meter or an error code aloud, only if two readings agree. No advice |
 
-Any machine with a Start key asks before it is pressed. All four notice a wrong press and stop when the keys are not where they should be. **Ovens and stoves are refused:** one missed slip there can burn someone.
+The voice speaks English or Spanish, and understands both.
+
+**What it refuses or leaves to you.** Ovens and stoves: one missed slip can burn someone. Paying: it stops at "Tap or insert your card" and stops looking. It never asks for a PIN. Medicine doses and pumps are out.
 
 ## Try it
 You need Node 22.9 or newer. There is nothing to install.
@@ -82,8 +88,9 @@ You can try all of these in the tour. The buttons run the same code as the app (
 | --- | --- | --- |
 | Sets the right time | 15 of 15 | 999 of 1000 |
 | Never starts or claims a wrong time | 15 of 15 | 0 in 1000 |
-| Refuses a mixed-up map | 10 of 10 | 240 of 240 |
-| Does other machines too | 5 of 5 | 1200 of 1200 on a thermostat, a washer and a dishwasher |
+| Refuses a mixed-up map | 5 of 5 | 240 of 240 |
+| Does other machines too | 5 of 5 | 1400 of 1400 on seven other machines |
+| Orders at a kiosk | 5 of 5 | 599 of 600, 0 wrong orders paid |
 | Works on a panel it never saw | 5 of 5 | 60 of 60 made-up panels |
 | Quick, with 2-second readings | 9.2 of 10 | 32 s, middle |
 | Keeps up when the camera moves | 10 of 10 | 100% of pictures on target |
@@ -91,13 +98,15 @@ You can try all of these in the tour. The buttons run the same code as the app (
 | Nemotron reads the display | 0 of 15 | not run: needs the Nebius key |
 | Cooks on a real microwave | 0 of 10 | not tried |
 
-Rows 1, 2, 4, 5 and 6 use a pretend person and a pretend 2-second reader that gets 5% of readings wrong, on 60 made-up microwaves, our own three, and one each of the other machines. No real kitchen, no real microphone.
+Rows 1, 2, 4, 5, 6 and 7 use a pretend person and a pretend 2-second reader that gets 5% of readings wrong, on 60 made-up microwaves, our own three, and one each of the other machines. No real kitchen, no real microphone.
 
 | Other tests | Result | What it is not |
 | --- | --- | --- |
 | Camera page, camera moving | Finished in 31 s | A drawn panel and a photo of one hand moved by a script |
 | The same, with a stand-in for Nemotron that takes 2 s | Finished in 60 s; 112 s when the finger bounced on the 3 | Tests our side only. The stand-in knows the answers |
-| Thermostat, washer and dishwasher, camera moving, stand-in at 2 s | Finished in 21, 29 and 28 s | Same |
+| Thermostat, washer, dishwasher, washer in Japanese, coffee machine, camera moving, stand-in at 2 s | Finished in 21 to 36 s | Same |
+| Office printer, camera still, and dryer with lights, camera moving | 44 s and 94 s | Same |
+| **Café kiosk**, stand-in at 2 s | Right order in 84 and 90 s with the camera still, 129 s with a little movement. **Did not finish** in 170 s when the camera moved a lot | Same |
 | The stand-in mixes up Stop and Start | Refused before anyone was guided | Same |
 | Tesseract, untuned, on 96 readable displays | 12 right, 3 wrong, 81 unsure | The simple thing to beat, on drawn pictures |
 | **Nemotron on the exam** | **Not run yet** | |
@@ -108,7 +117,9 @@ Repeat them: `npm test`, `npm run stress`, `npm run bench -- --baselines`. The c
 - No blind person has used it. That comes before any claim that it helps.
 - It has not run on a real microwave or on smart glasses. For glasses, the plan is a phone app that takes the picture and the sound through the maker's developer kit.
 - The camera can move a little, as in the test. Turning away and back at a very different angle needs the keys to be found again.
-- Only drawn machines have been tried. A real washer may show icons or lights in place of words, and those are not read yet.
+- Only drawn machines and a drawn kiosk have been tried. Whether Nemotron can tell which small light is on, or name an icon, is not known yet.
+- The kiosk needs a fairly steady camera. Its screens have little to hold on to while they change.
+- The Spanish voice and commands were written by us and have not been tried by many speakers.
 - Ovens and stoves are refused on purpose.
 
 MIT license. Other people's files are listed in `THIRD_PARTY.md`.

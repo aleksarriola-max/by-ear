@@ -18,7 +18,7 @@ export class Finger {
       const other = this.again(k, now); if (other) return other;
       if (this.saidKey != k) this.tries = 1;
       this.saidKey = k; this.lastSay = now; this.lastDir = ""; this.fresh = 0;
-      return [{ say: "press", key: k }];
+      return [{ say: "press", key: k, ...(this.p.means?.[k] ? { spoken: this.p.means[k] } : {}) }];
     }
     const offX = Math.abs(dx) >= w * .3, offY = Math.abs(y - f.y) >= h * .3;
     // Finish one direction before changing to the other, or a diagonal sounds like left, up, left, up.

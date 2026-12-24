@@ -38,6 +38,38 @@
   {
    "case": "dishwasher, stand-in mixes up Cancel and Start",
    "result": "refused by the second look"
+  },
+  {
+   "case": "kiosk, large coffee no sugar, still camera, stand-in at 2 s",
+   "seconds": [
+    84,
+    90
+   ]
+  },
+  {
+   "case": "the same, a quarter of the movement",
+   "seconds": 129
+  },
+  {
+   "case": "the same, full movement",
+   "finished": false,
+   "seconds": 170
+  },
+  {
+   "case": "dryer with lights, moving",
+   "seconds": 94
+  },
+  {
+   "case": "washer in Japanese, moving",
+   "seconds": 34
+  },
+  {
+   "case": "coffee machine, moving",
+   "seconds": 36
+  },
+  {
+   "case": "printer, 12 copies, still",
+   "seconds": 44
   }
  ],
  "the camera's movement": "up to 110 px sideways, 45 px up and down, 3.4 degrees, 7% closer or farther, in a 1280 px picture"

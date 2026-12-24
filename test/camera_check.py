@@ -14,42 +14,47 @@ class Fake(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["content-length"]))); sys_ = b["messages"][0]["content"]; truth["calls"] += 1; d = truth["display"]; time.sleep(float(SLOW))
-        if "grid of small" in sys_: o = {"labels": [truth["panel"]["printed"][k] for k in truth["order"]]}
+        if "self-service screen" in sys_: o = d
+        elif "grid of small" in sys_: o = {"labels": [truth["panel"]["printed"][k] for k in truth["order"]]}
         elif "photo of an appliance control panel" in sys_: o = truth["panel"]["answer"]
-        else: o = {"text": d, "sure": True}
+        else: o = {"text": d, "sure": True, **({"means": truth["means"][d]} if d in truth.get("means", {}) else {})}
         a = json.dumps({"choices": [{"message": {"content": json.dumps(o)}}], "usage": {"prompt_tokens": 700, "completion_tokens": 40}}).encode(); self.send_response(200); self.end_headers(); self.wfile.write(a)
 if SLOW: fk = ThreadingHTTPServer(("127.0.0.1", 0), Fake); threading.Thread(target=fk.serve_forever, daemon=True).start(); env |= {"NEBIUS_API_KEY": "stand-in", "NEBIUS_URL": f"http://127.0.0.1:{fk.server_port}"}
 srv = subprocess.Popen(["node", "server/server.js"], cwd=R, env={**env, "PORT": PORT}); time.sleep(1); U = "http://127.0.0.1:"+PORT
 FAKE = """(h) => { const c = document.createElement('canvas'); c.width = 1280; c.height = 720; const g = c.getContext('2d'), im = new Image(); im.src = h; window.fake = { bg: null, x: 640, y: 260, show: true };
- setInterval(() => { const m = fake.t0 ? (performance.now() - fake.t0) / 1000 : 0, e = Math.min(1, m / 3), q = e * .06 * Math.sin(m * .7), z = 1 + e * .07 * Math.sin(m * .5); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#4a4238"; g.fillRect(0, 0, 1280, 720); g.setTransform(z * Math.cos(q), z * Math.sin(q), -z * Math.sin(q), z * Math.cos(q), 640 - 640 * z + e * 110 * Math.sin(m * .6), 360 - 360 * z + e * 45 * Math.sin(m * .9)); if (fake.bg) g.drawImage(fake.bg, 0, 0); if (fake.show) g.drawImage(im, fake.x - TX * SC, fake.y - TY * SC, im.width * SC, im.height * SC); }, 40);
- navigator.mediaDevices.getUserMedia = async () => c.captureStream(20); }""".replace("TX", str(TX)).replace("TY", str(TY)).replace("SC", str(SC))
+ setInterval(() => { const m = fake.t0 ? (performance.now() - fake.t0) / 1000 : 0, e = Math.min(1, m / 3) * MOV, q = e * .06 * Math.sin(m * .7), z = 1 + e * .07 * Math.sin(m * .5); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#4a4238"; g.fillRect(0, 0, 1280, 720); g.setTransform(z * Math.cos(q), z * Math.sin(q), -z * Math.sin(q), z * Math.cos(q), 640 - 640 * z + e * 110 * Math.sin(m * .6), 360 - 360 * z + e * 45 * Math.sin(m * .9)); if (fake.bg) g.drawImage(fake.bg, 0, 0); if (fake.show) g.drawImage(im, fake.x - TX * SC, fake.y - TY * SC, im.width * SC, im.height * SC); }, 40);
+ navigator.mediaDevices.getUserMedia = async () => c.captureStream(20); }""".replace("TX", str(TX)).replace("TY", str(TY)).replace("SC", str(SC)).replace("MOV", str(float(MOVE or 1)))
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required", "--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
         pan = b.new_page(viewport={"width": 1280, "height": 720}); pan.goto(U+"/panel?m="+M); pan.add_style_tag(content="body{background:#4a4238!important;perspective:1500px}#p{height:430px!important;margin-bottom:250px;transform:rotateY(-14deg) rotateX(7deg)}")
         pan.wait_for_timeout(400)
         corners = pan.evaluate("""() => [[0,0],[1,0],[1,1],[0,1]].map(([x,y]) => { const i = document.createElement('i'); i.style.cssText = `position:absolute;left:${x*100}%;top:${y*100}%;width:0;height:0`; document.getElementById('p').append(i); const r = i.getBoundingClientRect(); i.remove(); return [r.x, r.y]; })""")
+        ITEM = os.environ.get("ITEM", "coffee"); Hk = pan.evaluate("""q => { const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] = q, a=x1-x2,b=x3-x2,c=x0-x1+x2-x3,d=y1-y2,e=y3-y2,f=y0-y1+y2-y3,z=a*e-b*d,G=(c*e-b*f)/z,h=(a*f-c*d)/z; return [x1-x0+G*x1,x3-x0+h*x3,x0,y1-y0+G*y1,y3-y0+h*y3,y0,G,h,1]; }""", corners)
+        km = lambda x, y: ((Hk[0]*x+Hk[1]*y+Hk[2])/(Hk[6]*x+Hk[7]*y+1)/1280, (Hk[3]*x+Hk[4]*y+Hk[5])/(Hk[6]*x+Hk[7]*y+1)/720)
+        kbox = lambda b_: [*km(b_[0], b_[1]), abs(km(b_[0]+b_[2]/2, b_[1])[0]-km(b_[0]-b_[2]/2, b_[1])[0]), abs(km(b_[0], b_[1]+b_[3]/2)[1]-km(b_[0], b_[1]-b_[3]/2)[1])]
         def press(x, y): return pan.evaluate("([x,y]) => { const k = mw.at(x,y); mw.press(k); return k; }", [x, y])
         cam = b.new_context(permissions=["camera"], viewport={"width": 1300, "height": 950}).new_page(); errs = []; cam.on("pageerror", lambda e: errs.append(str(e)))
         cam.add_init_script(f"({FAKE})({hand!r})"); cam.goto(U+"/camera?cpu")
         shown = [None]
         def scene():
-            d = pan.evaluate("mw.display")
+            d = pan.evaluate("mw.display"); d0 = d; d = json.dumps(d) if isinstance(d, dict) else d
             if d != shown[0]:
-                shown[0] = d; truth["display"] = d; pan.wait_for_timeout(130); s = "data:image/jpeg;base64,"+base64.b64encode(pan.screenshot(type="jpeg", quality=80)).decode()
+                shown[0] = d; truth["display"] = d if not isinstance(d0, dict) else {**d0, "toward": pan.evaluate("mw.toward(%s)" % json.dumps(ITEM)), "buttons": [{**b_, "box": kbox(b_["box"])} for b_ in d0["buttons"]]}; pan.wait_for_timeout(130); s = "data:image/jpeg;base64,"+base64.b64encode(pan.screenshot(type="jpeg", quality=80)).decode()
                 cam.evaluate("s => { const i = new Image(); i.onload = () => fake.bg = i; i.src = s; }", s)
         None if SLOW else cam.select_option("select", M); scene(); cam.wait_for_timeout(300); GOAL = os.environ.get("GOAL", "2:30"); cam.fill("#goal", GOAL); cam.click("#cam"); cam.wait_for_timeout(9000)
         tip = cam.evaluate("st.tip"); print("frames", cam.evaluate("st.frames"), "finger found at", tip, "really at", cam.evaluate("[fake.x, fake.y]")); cam.screenshot(path=R/"out/cam1.png")
         if not tip: raise SystemExit("no hand found")
         hw = lambda t: (cam.evaluate("t => obey(t)", t), cam.wait_for_timeout(120), cam.inner_text("#w"))[2]
         if TALK: print("talk:", [(t, hw(t)) for t in ("what does it say", "yes", "hmm soup", "forty five minutes", "cook for one minute")], cam.input_value("#goal"))
-        if SLOW:
+        if M == "kiosk": cam.click("#scr"); cam.wait_for_timeout(300); Hq = Hk
+        elif SLOW:
             Hq = pan.evaluate("""q => { const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] = q, a=x1-x2,b=x3-x2,c=x0-x1+x2-x3,d=y1-y2,e=y3-y2,f=y0-y1+y2-y3,z=a*e-b*d,G=(c*e-b*f)/z,h=(a*f-c*d)/z; return [x1-x0+G*x1,x3-x0+h*x3,x0,y1-y0+G*y1,y3-y0+h*y3,y0,G,h,1]; }""", corners)
             m_ = lambda x, y: ((Hq[0]*x+Hq[1]*y+Hq[2])/(Hq[6]*x+Hq[7]*y+1)/1280, (Hq[3]*x+Hq[4]*y+Hq[5])/(Hq[6]*x+Hq[7]*y+1)/720)
             def bx_(b): x, y, w_, h_ = b; c = m_(x, y); return [*c, abs(m_(x+w_/2, y)[0]-m_(x-w_/2, y)[0]), abs(m_(x, y+h_/2)[1]-m_(x, y-h_/2)[1])]
             P_ = pan.evaluate("mw.p"); keys = {k: bx_(b) for k, b in P_["keys"].items()}; pr = {k: k for k in keys}
             if SWAP: a, c = P_["clear"], P_["start"]; keys[a], keys[c] = keys[c], keys[a]; pr[a], pr[c] = c, a
-            truth["panel"] = {"printed": pr, "answer": {"display": bx_(P_.get("display") or [.5, .1025, .76, .125]), "keys": [{"name": k, "box": b} for k, b in keys.items()], "machine": P_.get("id", "microwave"), "cook": P_.get("cook"), "clear": P_["clear"], "start": P_["start"], "up": P_.get("up"), "down": P_.get("down"), "next": P_.get("next"), **({"options": P_["options"]} if P_.get("kind") == "pick" else {})}}
+            truth["means"] = P_.get("means") or {}; truth["panel"] = {"printed": pr, "answer": {"means": P_.get("means"), "lights": P_.get("lights", False), "display": bx_(P_.get("display") or [.5, .1025, .76, .125]), "keys": [{"name": k, "box": b} for k, b in keys.items()], "machine": P_.get("id", "microwave"), "cook": P_.get("cook"), "clear": P_["clear"], "start": P_["start"], "up": P_.get("up"), "down": P_.get("down"), "next": P_.get("next"), **({"options": P_["options"]} if P_.get("kind") == "pick" else {})}}
             cam.click("#find")
             for _ in range(140):
                 truth["order"] = truth["order"] or cam.evaluate("st.order ?? null"); cam.wait_for_timeout(100)

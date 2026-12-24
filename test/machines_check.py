@@ -7,12 +7,12 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
     for tag, W, H, touch in (("d", 1440, 900, False), ("m", 390, 844, True)):
         g = b.new_context(viewport={"width": W, "height": H}, has_touch=touch, is_mobile=touch).new_page(); errs = []; g.on("pageerror", lambda e: errs.append(str(e))); g.goto("file://"+str(R/"dist/game.html")); g.wait_for_selector(".pick")
-        for m in ("thermostat", "washer", "dishwasher"):
+        for m in (sys.argv[1:] or ["kiosk", "thermostat", "washer", "dryer", "dishwasher", "printer", "coffee", "japan"]):
             g.click(f"[data-id={m}]"); g.wait_for_timeout(200); g.screenshot(path=R/f"out/{tag}_{m}_1.png"); g.click("#a"); g.wait_for_timeout(500); bx = g.locator("#glass").bounding_box(); x, y = .5, .95; cdp = g.context.new_cdp_session(g) if touch else None; heard, last, t, at, mid = [], "", time.time(), 0, 0
             def fin(k): cdp.send("Input.dispatchTouchEvent", {"type": k, "touchPoints": [] if k == "touchEnd" else [{"x": bx["x"]+x*bx["width"], "y": bx["y"]+y*bx["height"]}]})
             if touch: fin("touchStart")
             else: g.keyboard.press("ArrowUp")
-            while time.time()-t < 90:
+            while time.time()-t < 120:
                 w = g.evaluate("document.getElementById('words')?.textContent ?? null")
                 if w is None: break
                 if w != last: heard.append(w); last = w; at = 0
@@ -20,7 +20,7 @@ with sync_playwright() as p:
                 if g.evaluate("!!document.getElementById('yes') && !document.getElementById('yes').hidden"):
                     if touch: fin("touchEnd"); g.locator("#yes").tap(); fin("touchStart")
                     else: g.keyboard.press("y")
-                q = re.search(r"Press\.(?: (\w+) times\.)?$", w)
+                n = g.evaluate("window.pressed ?? 0"); q = re.search(r"Press\.(?: (\w+) times\.)?$", w)
                 if q:
                     if time.time()-at > 7:
                         at = time.time()
