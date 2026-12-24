@@ -1,0 +1,83 @@
+{
+ "note": "real: machines people own, to see how often the web has their code. There is no answer key, so this measures finding, not being right. invented: machines that must never get an answer.",
+ "real": [
+  {
+   "brand": "Panasonic",
+   "model": "NN-SN966S",
+   "code": "H97"
+  },
+  {
+   "brand": "Panasonic",
+   "model": "NN-SN966S",
+   "code": "H98"
+  },
+  {
+   "brand": "Panasonic",
+   "model": "NN-SU696S",
+   "code": "H97"
+  },
+  {
+   "brand": "Samsung",
+   "model": "ME18H704SFS",
+   "code": "SE"
+  },
+  {
+   "brand": "Samsung",
+   "model": "ME16K3000AS",
+   "code": "C-10"
+  },
+  {
+   "brand": "LG",
+   "model": "LMV1831ST",
+   "code": "F3"
+  },
+  {
+   "brand": "LG",
+   "model": "LMC1575ST",
+   "code": "F3"
+  },
+  {
+   "brand": "Whirlpool",
+   "model": "WMH31017HS",
+   "code": "SE"
+  },
+  {
+   "brand": "Whirlpool",
+   "model": "WMH53521HZ",
+   "code": "E11"
+  },
+  {
+   "brand": "GE",
+   "model": "JVM3160RFSS",
+   "code": "F3"
+  },
+  {
+   "brand": "GE",
+   "model": "JES1657SMSS",
+   "code": "F3"
+  },
+  {
+   "brand": "Frigidaire",
+   "model": "FFMV1846VS",
+   "code": "E-11"
+  }
+ ],
+ "invented": [
+  {
+   "model": "QX-7741Z",
+   "code": "H97"
+  },
+  {
+   "model": "ZR-20318KV",
+   "code": "E-9"
+  },
+  {
+   "model": "BE-5550AA",
+   "code": "F47"
+  },
+  {
+   "model": "NQ-8812T",
+   "code": "SE"
+  }
+ ]
+}

@@ -30,6 +30,18 @@ The stand-in speaks Token Factory's language, takes as long, and can be told to 
 
 With Nemotron on, the kitchen uses it twice: it finds the keys in a photo from the glasses, and before Nora is asked to start, it has to read the same time on the display that the local reader did. Two readers, two methods, one number.
 
+## When the machine breaks
+A display says H97. A blind person can't read the code, the label inside the door, or the manual. By Ear does all three in one go. Press **What if the microwave breaks?** in the kitchen (`npm run rehearse` shows it without any key).
+
+1. **Nemotron** reads the code and the model number from two pictures. If it isn't sure of a character, everything stops there.
+2. **Tavily** looks for pages about that machine. Plain code keeps a page only if it names the code and either the model or is the maker's own.
+3. **Nemotron** picks one line from those pages. The line has to be there letter by letter, or it isn't said.
+4. By Ear says it with its source. **What to do never comes from the web:** it comes from six sentences of ours. A page that talks about opening the machine isn't read aloud, and Nora is told to leave it to somebody who repairs them.
+5. After a yes, **Composio** emails one person, whose address only you can set. Each letter carries a number. If the answer gets lost, By Ear looks for that number in the sent mail before it sends anything again, so one yes is one email.
+
+## Finding the limits
+`npm run limits` makes each thing harder one step at a time and stops where it breaks: displays smaller, tilted, turned, blurred and darker; whole panels smaller; the same question 20 times; 1 to 32 people at once; machines that don't exist; 50 yeses at the same moment. `npm run limits -- --rehearse` checks the ladders themselves for free. **No real run yet:** the numbers go here when the keys are in.
+
 ## Is this really running on glasses?
 On simulated ones, yes. We don't own a pair, so this is what we could prove without one.
 

@@ -1,7 +1,7 @@
 """Plays all three ways through the 3D kitchen, against the free stand-in for Nemotron. python3 test/world_check.py [folder for pictures]"""
 import subprocess, os, sys, time
 from playwright.sync_api import sync_playwright
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); OUT = sys.argv[1] if len(sys.argv) > 1 else None; ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 else ["alone", "me", "nora"]
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); OUT = sys.argv[1] if len(sys.argv) > 1 else None; ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 else ["alone", "me", "nora", "broken"]
 srv = subprocess.Popen(["node", "server/rehearse.js"], cwd=ROOT, env={**os.environ, "PORT": "8156", "PRETEND_MS": "300"}); time.sleep(1.5); bad = []
 try:
     with sync_playwright() as p:
@@ -28,6 +28,8 @@ try:
                 if g.evaluate("!!st.over") or g.evaluate("!!st.found && !st.found.ok"): break
             g.evaluate("tick(8, .1)"); pic(play + "_end"); r = g.evaluate("[!!st.over, Math.round(performance.now() / 1000 - st.t0), st.found?.ok, st.found?.why, st.took, st.said, document.getElementById('s').textContent, st.sim.display]"); print(play, r); ok = r[0] and r[2]
             if not ok: bad.append(play + " did not finish")
+        if "broken" in ONLY:
+            g.evaluate("document.getElementById('break').click()"); g.evaluate("tick(16, .15)"); g.wait_for_function("!document.getElementById('mail').hidden", timeout=20000); g.evaluate("tick(1, .1)"); pic("broken"); print("broken:", g.evaluate("st.trouble.say")); g.click("#mail"); g.wait_for_function("st.sent == 'sent'", timeout=9000); print(g.inner_text("#say"))
         b.close()
 finally: srv.kill()
 print("PROBLEMS " + str(bad) if bad else "all fine"); sys.exit(bool(bad))
