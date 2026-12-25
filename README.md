@@ -30,6 +30,25 @@ The stand-in speaks Token Factory's language, takes as long, and can be told to 
 
 With Nemotron on, the kitchen uses it twice: it finds the keys in a photo from the glasses, and before Nora is asked to start, it has to read the same time on the display that the local reader did. Two readers, two methods, one number.
 
+## Teach me once
+Nobody can write a guide for every machine. So somebody who can see uses it once while By Ear watches, and from then on a blind person can use it alone. Open **Teach it a machine it has never seen** in the kitchen, or http://localhost:8080/web/teach.html. The machine there was made up a second ago; press *Make up another* as often as you like.
+
+1. **The glasses** see which key was pressed and what the display said next.
+2. **Nemotron** proposes how the machine works: its screens, its choices, what each key does. It writes data, never code.
+3. **Plain code plays the proposal back** against every press that was seen. The first one that doesn't fit goes back to Nemotron, up to four times.
+4. **It asks for what it hasn't seen:** "Now press Mode." A key nobody showed it is a key it won't use, and it keeps going until a list of choices comes round.
+5. **Then it can plan.** "Heat, 65" becomes the shortest way there from wherever the machine was left. It can say what a key does, name the wrong key you hit, and find the way back. Start always waits for a yes.
+6. **The shelf** (`shelf/`): what one person taught, the next can use. Six machines are there: an air conditioner, a ticket machine, a copier, a coffee machine, a washing machine and an air purifier, all drawn by us. A borrowed lesson has to agree with itself, and every press is still checked on the machine in front of you.
+
+| Test, no model involved | Result |
+| --- | --- |
+| 6,000 made-up machines, used by a pretend person who hits the wrong key 6% of the time, with 4% bad readings | 5,950 set right, 49 stopped and said so, 1 never finished, **0 false "it's set"** |
+| 1,982 wrong ideas about how a machine works (`npm run twins`) | 1,728 caught in the lesson. The other 254, used anyway: 151 set right, 97 stopped, 6 never finished, **0 false "it's set"** |
+| The whole lesson in the 3D kitchen, then used by ear (`test/teach_check.py`) | Two made-up machines, 39 of 39 presses recognised from the picture, set right in 18 and 21 s |
+| In the dark, with a machine from the shelf (`test/taught_dark_check.py`) | Ticket machine set right in 20 s by a scripted hand that only does what the voice says |
+
+**Not known yet:** how good Nemotron's proposals are. In a rehearsal a stand-in proposes, and its first idea is wrong on purpose. `npm run limits` will teach the real one harder and harder machines until it stops learning. The made-up machines are also tidier than real ones.
+
 ## Read me this
 A phone already reads its own screen to a blind person. Nobody reads them the newspaper on the counter, the television in a waiting room or the headline a friend is holding. Press **Read her the paper** in the kitchen (`npm run rehearse`; the paper and its story are invented).
 
