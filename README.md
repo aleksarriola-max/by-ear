@@ -49,6 +49,8 @@ Nobody can write a guide for every machine. So somebody who can see uses it once
 
 **Not known yet:** how good Nemotron's proposals are. In a rehearsal a stand-in proposes, and its first idea is wrong on purpose. `npm run limits` will teach the real one harder and harder machines until it stops learning. The made-up machines are also tidier than real ones.
 
+**Who came before us.** Guiding a blind person's finger on flat panels isn't new: [VizLens](https://doi.org/10.1145/2984511.2984518) (2016) did it, [StateLens](https://arxiv.org/abs/1908.07144) (2019) built a machine's screens from videos with the help of crowd workers, [Poros](https://doi.org/10.1109/TVCG.2026.3747537) (2026) starts from the manual, and [Fingertip](https://github.com/Shivani-Radhakrishnan/fingertip) (2026) guides a finger with a phone. What we add is the doubt: a model's idea of a machine is played back against what was really seen, sent back when it is wrong, and checked again at every press.
+
 ## Read me this
 A phone already reads its own screen to a blind person. Nobody reads them the newspaper on the counter, the television in a waiting room or the headline a friend is holding. Press **Read her the paper** in the kitchen (`npm run rehearse`; the paper and its story are invented).
 

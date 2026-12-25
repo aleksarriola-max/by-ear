@@ -2,7 +2,7 @@
 
 **Only 90 seconds?** `npm start`, open http://localhost:8080, press **Turn off the lights and try it**. Try to set 2:30 without seeing the keys. Then press **Now with By Ear**. No account, no key, nothing to install.
 
-**The part nobody else has** (2 minutes). Open *Teach it a machine it has never seen*. The machine was just made up. Press its keys, press *That's how it works*, answer what it asks, then turn off the lights and use it by ear. In a rehearsal a stand-in proposes instead of Nemotron; the checking, the finger and the guiding are real.
+**The centre of it** (2 minutes). Open *Teach it a machine it has never seen*. The machine was just made up. Press its keys, press *That's how it works*, answer what it asks, then turn off the lights and use it by ear. In a rehearsal a stand-in proposes instead of Nemotron; the checking, the finger and the guiding are real.
 
 **Four minutes**
 1. **Break it for her** (30 seconds). Press *Watch Nora do it*. While she is typing, press *Make her press the wrong key*. By Ear reads the display in the glasses' picture and says what went in.
