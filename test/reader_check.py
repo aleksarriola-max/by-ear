@@ -1,0 +1,11 @@
+"""How far apart are two pictures of the same display, and of two different ones? python3 test/reader_check.py"""
+import subprocess, os, time
+from playwright.sync_api import sync_playwright
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); srv = subprocess.Popen(["node", "server/rehearse.js"], cwd=ROOT, env={**os.environ, "PORT": "8163"}, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL); time.sleep(1.5)
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]); g = b.new_page(viewport={"width": 500, "height": 400}); g.goto("http://127.0.0.1:8163/web/teach.html?still&mute&cpu&seed=3"); g.wait_for_function("document.title.includes('ready')", timeout=90000)
+        print(g.evaluate("""async () => { const b = performance.now(); let t = 0; performance.now = () => b + t * 1000; const { Reader } = await import('./reader.js'); st.teach(); await new Promise(k => setTimeout(k, 50)); const R = new Reader(() => {}), T = ['3','7','8','6','9','1','70','72','78','COOL','TEMP 70','TEMP 72','SET 11','SET 17','LATTE','TEA','DRY','FAN','SET 71','B8','ZONE 1','ZONE 7','PLEASE WAIT','2:30','2:38'], pics = {}, seven = {}; for (const x of T) { Object.defineProperty(st.M, 'display', { value: x, configurable: true }); st.W.face(st.M.p, st.M); pics[x] = []; for (let i = 0; i < 5; i++) { for (let j = 0; j < 3; j++) { t += .21; st.step(b / 1000 + t, .1); } const s = st.eyes.read(/^(\\d{1,2}:\\d\\d|\\d{1,4})$/); (seven[x] ??= []).push(s); pics[x].push(R.look(st.eyes.crop)); } }
+          const W_ = T.filter(x => !/^[\\d:]+$/.test(x)), next = []; const same = [], diff = []; for (const x of W_) for (const y of W_) for (const p of pics[x]) for (const q of pics[y]) if (p != q) (x == y ? same : diff).push([R.far(p, q), x, y]); for (const x of T) for (let i = 1; i < 5; i++) next.push([R.far(pics[x][i - 1], pics[x][i]), x]); next.sort((a, b) => b[0] - a[0]); same.sort((a, b) => b[0] - a[0]); diff.sort((a, b) => a[0] - b[0]); return JSON.stringify({ next: next.slice(0, 5), sameWorst: same.slice(0, 4), diffClosest: diff.filter((d, i, a) => a.findIndex(z => z[1] == d[1] && z[2] == d[2]) == i).slice(0, 8), seven }); }"""))
+        b.close()
+finally: srv.kill()
