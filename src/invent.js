@@ -24,9 +24,11 @@ export function twist(twin, r) {
 export class Invented {
   constructor(panel, twin) { this.p = panel; this.twin = twin; this.m = new Twin(twin); this.left = 90; this.presses = 0; }
   get running() { return this.m.s == "run"; }
-  get display() { const s = Math.max(0, Math.ceil(this.left)), t = this.running ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "6:42"; return this.m.display.replace("~", t); }
+  get display() { if (this.asleep) return ""; const s = Math.max(0, Math.ceil(this.left)), t = this.running ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "6:42"; return this.m.display.replace("~", t); }
   at(u, v) { for (const [k, [x, y, w, h]] of Object.entries(this.p.keys)) if (Math.abs(u - x) < w / 2 && Math.abs(v - y) < h / 2) return k; return null; }
-  press(k) { if (!k) return; const was = this.running; this.m.press(k); this.presses++; if (!was && this.running) { const t = Object.entries(this.twin.vars).find(([, d]) => d.kind == "typed")?.[0], v = String((t && this.m.v[t]) || "130").padStart(3, "0"); this.left = +v.slice(0, -2) * 60 + +v.slice(-2); } }
+  // moody: after a while untouched it goes back to its first screen, or dark, and then the first press only wakes it
+  rest(kind) { if (this.running) return; this.m = this.m.idle(); this.asleep = kind == "asleep"; }
+  press(k) { if (!k) return; if (this.asleep) { this.asleep = false; return; } const was = this.running; this.m.press(k); this.presses++; if (!was && this.running) { const t = Object.entries(this.twin.vars).find(([, d]) => d.kind == "typed")?.[0], v = String((t && this.m.v[t]) || "130").padStart(3, "0"); this.left = +v.slice(0, -2) * 60 + +v.slice(-2); } }
   tick(dt) { if (this.running && (this.left -= dt) <= 0) { this.m.press("Stop"); this.left = 90; } }
   shuffle(r = Math.random, n = 9) { for (let i = 0; i < n; i++) { const k = Object.keys(this.twin.screens[this.m.s].keys).filter(k => !this.twin.commit.includes(k) && !/^\d$/.test(k)); if (k.length) this.m.press(k[Math.floor(r() * k.length)]); } }
 }
@@ -35,3 +37,10 @@ export function rebase(twin, m) { const t = structuredClone(twin); t.start = m.s
 // Something somebody could want from it
 export function wants(twin, r = Math.random) { const w = {}; for (const [n, d] of Object.entries(twin.vars)) { if (d.kind == "list") w[n] = d.values[1 + Math.floor(r() * (d.values.length - 1))]; else if (d.kind == "typed") w[n] = ["130", "245", "300", "415"][Math.floor(r() * 4)]; else { const step = Math.abs(Object.values(twin.screens).flatMap(s => Object.values(s.keys)).flat().find(q => q[0] == "add" && q[1] == n)?.[2] ?? 1), k = (r() < .5 ? -1 : 1) * (1 + Math.floor(r() * 4)) * step; w[n] = d.first + k >= d.min && d.first + k <= d.max ? d.first + k : d.first - k >= d.min && d.first - k <= d.max ? d.first - k : d.first; } } return w; }
 export const phrase = (t, w) => Object.entries(w).map(([n, x]) => t.vars[n].kind == "typed" ? String(x).padStart(3, "0").replace(/(..)$/, ":$1") : t.vars[n].kind == "number" ? `${n} ${x}` : String(x).toLowerCase()).join(", ");
+// Real machines are untidy. side: a key quietly changes something else too. wrap: after the highest number comes the lowest.
+export function untidy(twin, r, what) {
+  const t = structuredClone(twin), V = Object.entries(t.vars).filter(([, d]) => d.kind != "typed");
+  if (what == "wrap") for (const [, d] of V) if (d.kind == "number") d.wrap = true;
+  if (what == "side") { const all = V.flatMap(([a]) => V.filter(([b]) => b != a).map(([b]) => [a, b])); if (!all.length) return null; const [a, b] = all[Math.floor(r() * all.length)], d = t.vars[b]; for (const s of Object.values(t.screens)) for (const ops of Object.values(s.keys)) if (ops.some(q => (q[0] == "next" || q[0] == "add") && q[1] == a)) ops.push(["set", b, d.kind == "list" ? d.values[0] : d.first]); }
+  return t;
+}

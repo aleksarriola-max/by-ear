@@ -4,7 +4,7 @@ export const IDEAS_PROMPT = `You get excerpts from web pages about a machine and
 Write up to three different ideas of how this machine behaves, as JSON and nothing else:
 {"ideas":[{"machine":{...},"because":[{"key":"key name","source":page number,"quote":"exact words from that page, 25 words at most"}]}]}
 machine is {"start": screen, "commit": [keys that make it begin, pay, print or call], "vars": {name: var}, "screens": {name: {"shows": text, "keys": {key: [steps]}}}}.
-var is {"kind":"number","first":n,"min":n,"max":n} or {"kind":"list","values":[in the order the key goes through them]} or {"kind":"typed"} for digits that push in from the right as a time.
+var is {"kind":"number","first":n,"min":n,"max":n} (add "wrap":true if after the highest comes the lowest) or {"kind":"list","values":[in the order the key goes through them]} or {"kind":"typed"} for digits that push in from the right as a time.
 shows is what the display says: {name} is a value, ~ is a clock or a countdown, other text is itself. steps: ["go",screen] ["next",list] ["add",number,by] ["set",var,value] ["type",typed,"digit"] ["clear",var] ["need",typed].
 Where the pages leave something open, such as whether the first press changes a value or only shows it, or where two pages disagree, make that the difference between the ideas. Use only the key names you were given, and the same names for the same things in every idea. Leave out a key no page explains.
 Example of one machine: ${JSON.stringify(EXAMPLE)}`;

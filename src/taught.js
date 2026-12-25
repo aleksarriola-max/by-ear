@@ -1,7 +1,7 @@
 // Guides a finger on a machine By Ear was taught. It keeps every state the machine could be in, crosses out the ones the display contradicts, and says "it's set" only when all that are left agree.
-import { Finger } from "./finger.js"; import { Twin, plan, reach, trusted, explain, clock } from "./twin.js";
+import { Finger } from "./finger.js"; import { Twin, plan, reach, trusted, explain, clock, late, ticks, RISKY } from "./twin.js";
 export { dedupe }; export class Taught extends Finger {
-  constructor(panel, twin, proven, want) { super(panel); this.maybe = []; this.path = []; this.believe([{ twin, want, may: trusted(twin, proven) }]); }
+  constructor(panel, twin, proven, want) { super(panel); this.darkness = 0; this.maybe = []; this.path = []; this.believe([{ twin, want, may: trusted(twin, proven) }]); }
   // ideas: [{ twin, want, may(screen, key) }]. One, when it was taught. Several, when it only has a manual that may be wrong.
   believe(ideas) { for (const { twin, want } of ideas) for (const n in want) if (!Object.hasOwn(twin.vars, n)) throw new Error("this machine has no " + n); this.ideas = new Map(ideas.map(i => [i.twin, i])); this.all = ideas.flatMap(i => reach(i.twin)); this.begins = new Set(ideas.flatMap(i => i.twin.commit)); }
   get t() { return this.maybe[0]?.t ?? this.ideas.keys().next().value; }
@@ -12,7 +12,10 @@ export { dedupe }; export class Taught extends Finger {
   safe(k) { return !this.begins.has(k) && this.maybe.every(m => !this.keysAt(m)[k] || this.may(m, k)); }
   ok(m) { return Object.entries(this.ideas.get(m.t).want).every(([n, x]) => String(m.v[n]) == String(x)); }
   get sure() { return this.maybe.length > 0 && this.maybe.every(m => this.ok(m)); }
-  get want() { return this.state == "go" && !this.unsettled ? this.next : null; }
+  get want() { if (this.asleep && /^(go|look)$/.test(this.state)) return this.waker(); return this.state == "go" && !this.unsettled ? this.next : null; }
+  // Dark: any harmless key wakes it, and it may or may not act on that press
+  waker() { return Object.keys(this.p.keys).filter(k => this.safe(k) && this.maybe.every(m => this.keysAt(m)[k])).sort((a, b) => /back|home|ok/i.test(b) - /back|home|ok/i.test(a))[0] ?? Object.keys(this.p.keys).find(k => this.safe(k) && !RISKY.test(k)) ?? null; }
+  woke(v) { const k = this.saidKey, l = this.maybe.flatMap(m => [m.copy(), m.idle()].flatMap(x => k ? [x, x.copy().press(k)] : [x])).filter(m => m.shows(v)); this.asleep = false; this.maybe = dedupe(l.length ? l : this.could(v)); if (!this.maybe.length) return this.certain ? this.puzzled(v) : this.halt(); this.after(v); this.confirmed = false; return this.tell(this.think(), [{ say: "awake", value: v }]); }
   // the display just said something new and it hasn't been understood yet: no key is offered until it is
   get unsettled() { return this.seen !== this.last && !(clock(this.seen) && this.maybe.length && this.maybe.every(m => m.display.includes("~"))); }
   // Which key now? If it still isn't clear where the machine is, the press that tells most comes first.
@@ -22,7 +25,7 @@ export { dedupe }; export class Taught extends Finger {
       // if every idea would press the same key next, that press is the experiment
       if ((!some.length || some.length == this.maybe.length) && this.maybe.length <= 12) { const l = this.maybe.map(m => this.way(m)?.[0]); if (l[0] && l.every(k => k == l[0])) { this.next = l[0]; return "go"; } }
        const p = this.probe(); if (p) { this.next = p; return "look"; } }
-    const l = this.way(from); if (!l) return "stuck"; this.next = l[0] ?? null; this.path = l; return l.length ? "go" : "stuck";
+    let l = this.way(from); if (!l && !this.sure) for (const m of this.maybe) if (m.t != from.t && (l = this.way(m))) break; if (!l) return "stuck"; this.next = l[0] ?? null; this.path = l; return l.length ? "go" : "stuck";
   }
   way(m) { const i = this.ideas.get(m.t); return plan(m.t, m, i.want, (s, k) => i.may(s, k) && !this.begins.has(k)); }
   // The safe press that tells most about where the machine is, and about which idea of it is right
@@ -43,17 +46,28 @@ export { dedupe }; export class Taught extends Finger {
   tell(how, extra = []) { if (how == "stuck") return [...extra, ...this.halt("untaught")]; if (how == "set") { if (this.go()) return this.confirmed ? extra : [...extra, { say: "confirm", value: this.maybe[0].display }]; this.state = "done"; return [...extra, { say: "set", value: this.maybe[0].display }]; } return extra; }
   // What the display shows. Two equal readings count; one that changes everything needs three.
   display(text, sure = true) {
-    const v = sure ? String(text ?? "").toUpperCase().replace(/\s+/g, " ").trim() : ""; if (!v) return ++this.blind % 30 == 6 ? [{ say: "cant-read" }] : []; this.blind = 0; this.fresh++; const kin = v; if (kin !== this.seen) { this.seen = kin; this.seenTimes = 1; } else this.seenTimes++; if (this.state == "watch") return this.watch(v); if (["done", "halt"].includes(this.state) || this.seenTimes < 2) return [];
+    const v = sure ? String(text ?? "").toUpperCase().replace(/\s+/g, " ").trim() : ""; if (!v && sure && /^(go|look|watch)$/.test(this.state)) { this.blind = 0; this.fresh++; if (++this.darkness == 4 && !this.asleep) { if (this.state == "watch") { this.state = "go"; this.maybe = this.like; this.downs = 0; this.confirmed = false; } this.asleep = true; const k = this.touched ? this.blurred ?? this.touched : this.saidKey ? [this.saidKey] : []; if (k.length) { this.maybe = dedupe([...this.maybe, ...this.maybe.flatMap(m => k.map(x => m.copy().press(x)))]); this.witness("?"); } this.saidKey = ""; this.touched = null; this.confirmed = false; return [{ say: "asleep" }]; } return []; } if (v) this.darkness = 0; if (!v) return ++this.blind % 30 == 6 ? [{ say: "cant-read" }] : []; this.blind = 0; this.fresh++; const kin = v; if (kin !== this.seen) { this.seen = kin; this.seenTimes = 1; } else this.seenTimes++; if (this.state == "watch") return this.watch(v); if (["done", "halt"].includes(this.state) || this.seenTimes < 2) return [];
+    if (this.asleep && this.state == "go") return this.woke(v); if (this.asleep) { this.asleep = false; this.saidKey = ""; this.touched = null; }
     if (kin !== this.last && clock(v) && clock(this.last) && this.maybe.length && this.maybe.every(m => m.display.includes("~")) && [1, 2, 3, -60].includes(secs(this.last) - secs(v))) { this.last = kin; return []; }   // a clock that ticked, not an answer
     if (this.state == "look") { this.maybe = this.could(v); if (!this.maybe.length) return this.seenTimes < 4 ? [] : this.halt("unknown"); this.state = "go"; this.last = kin; this.witness(); return this.tell(this.think(), [{ say: "seen", value: v }]); }
     const pressed = this.saidKey, moved = this.pressedAt; if (!this.saidKey && (kin === this.last || this.maybe.length && this.maybe.every(m => m.display.includes("~") && m.shows(v)))) { this.last = kin; return []; }   // a clock ticks by itself
+    // A screen that showed the time of day a moment ago can't show just any digits now
+    const real = m => !(m.display == "~" && clock(v) && this.clocks?.[m.s] && !this.running(m) && !ticks(this.clocks[m.s], v)); if (clock(this.last ?? "") && this.maybe.length && this.maybe.every(m => m.display == "~" && m.s == this.maybe[0].s && !this.running(m)) && ticks(this.clocks?.[this.maybe[0].s] ?? this.last, this.last)) (this.clocks ??= {})[this.maybe[0].s] = this.last;
+    // nobody was asked to press, and the display changed: it went back by itself
+    if (!pressed && !this.touched) { const l = this.maybe.map(m => m.idle()).filter(m => m.shows(v) && real(m)); if (l.length) { this.maybe = dedupe(l); this.after(kin); this.confirmed = false; return this.tell(this.think(), [{ say: "back", value: v }]); } }
     const exp = pressed ? (this.blurred ?? [pressed]).flatMap(k => this.maybe.map(m => Object.assign(m.copy().press(k), { by: k }))) : [], others = pressed && !this.certain && !this.blurred ? Object.keys(this.p.keys).filter(k => k != pressed && this.maybe.some(m => { const n = m.copy().press(k); return n.id != m.id && !n.display.includes("~") && n.shows(v); })) : [];
-    let hit = exp.filter(m => m.shows(v)); if (others.length && hit.every(m => m.display.includes("~")) && kin !== this.last) hit = [];   // "52:00" is digits somebody typed before it is a countdown
+    let hit = exp.filter(m => m.shows(v) && real(m)); if (others.length && hit.every(m => m.display.includes("~")) && kin !== this.last) hit = [];   // "52:00" is digits somebody typed before it is a countdown
+    // the machine answered a press, and yet the display is the same: it may have changed and gone back before anybody looked
+    if (kin === this.last && this.felt && this.certain && !hit.length && this.seenTimes >= 3) { const l = this.maybe.map(m => m.copy().press(pressed).idle()).filter(m => m.shows(v)); if (l.length) { this.maybe = dedupe([...this.maybe, ...l]); this.after(kin); this.confirmed = false; return this.tell(this.think(), [{ say: "ok" }]); } }
     if (kin === this.last && !(hit.length && this.felt)) return [];
     if (kin !== this.last && hit.some(m => !m.display.includes("~"))) hit = hit.filter(m => !m.display.includes("~"));   // exactly what was expected: no clock does that by chance
+    // it had gone back just before the finger landed
+    if (pressed && !hit.length && !others.length && kin !== this.last && this.seenTimes >= 3) { const l = this.maybe.flatMap(m => (this.blurred ?? [pressed]).flatMap(k => late(m, k).map((x, i) => Object.assign(x, { by: i == 1 ? "" : k })))).filter(m => m.shows(v) && real(m)); if (l.length) hit = l; }
+    // its first screen can look just like this one: then it may be there already
+    if (hit.length && !clock(v) && pressed && !this.begins.has(pressed)) { const had = new Set(hit.map(key)), more = this.maybe.flatMap(m => (this.blurred ?? [pressed]).flatMap(k => [m.idle().press(k), m.copy().press(k).idle()].map(x => Object.assign(x, { by: k })))).filter(m => m.display == v && !had.has(key(m))); hit = [...hit, ...more]; }
     if (hit.length && (kin !== this.last || this.felt)) { const before = this.maybe; this.maybe = dedupe(hit); this.odd = 0; if (!this.certain && this.sure && !begunBy(this, pressed) && (this.doubts = this.doubts || 0) < 2) { const alt = before.flatMap(b => Object.keys(this.p.keys).filter(k => k != pressed && !this.begins.has(k) && this.far(pressed, k) < .8).map(k => b.copy().press(k))).filter(n => n.shows(v) && !n.display.includes("~") && !this.ok(n)); if (alt.length) { this.doubts++; this.maybe = dedupe([...hit, ...alt]); } }   // the key beside it would look the same: make sure before saying it is set
       this.after(kin); const begun = hit.every(m => this.begins.has(m.by)); if (!begun) this.confirmed = false; if (begun && !this.confirmed) return this.stop([{ say: "soon" }]);   // it began without a yes: a finger landed there
-      if (begun) { const m = this.maybe[0], like = before.flatMap(b => this.certain ? [] : Object.keys(this.p.keys).filter(k => k != pressed).map(k => b.copy().press(k))).filter(n => key(n) != key(m) && n.shows(v)); if (like.length) { this.state = "watch"; this.like = dedupe(like); this.low = secs(v); this.count = 0; return []; } this.state = "done"; return [{ say: "running" }]; } return this.tell(this.think(), [{ say: "ok" }]); }
+      if (begun) { const m = this.maybe[0], like = before.flatMap(b => this.certain ? [] : Object.keys(this.p.keys).filter(k => k != pressed).map(k => b.copy().press(k))).filter(n => key(n) != key(m) && n.shows(v)); if (like.length && clock(v)) { this.state = "watch"; this.like = dedupe(like); this.low = secs(v); this.count = 0; return []; } this.state = "done"; return [{ say: "running" }]; } return this.tell(this.think(), [{ say: "ok" }]); }
     if (this.certain) return this.seenTimes < 3 ? [] : this.puzzled(v);
     // Not what the right key would do. Which other key would? That is the one that was hit.
     if (this.seenTimes < 3) return []; const slip = Object.keys(this.p.keys).filter(k => k != pressed).map(k => [k, this.maybe.map(m => m.copy().press(k)).filter(m => m.shows(v) && !(clock(v) && m.display.includes("~") && this.maybe.some(b => this.typing(b))))]).filter(([, l]) => l.length), near = slip.length > 1 && pressed ? slip.sort((a, b) => this.far(pressed, a[0]) - this.far(pressed, b[0])) : slip;
@@ -74,6 +88,7 @@ export { dedupe }; export class Taught extends Finger {
   nothing(k) { const calm = m => this.quiet(m, m.copy().press(k)), now = this.maybe.filter(calm); let l = now; if (!l.length) { if (this.certain) return this.puzzled(this.last); l = this.could(this.last).filter(calm); } if (!l.length) return null; this.maybe = l; this.saidKey = ""; this.tries = 0; if (!now.length && (this.surprises = (this.surprises || 0) + 1) > 4) return this.halt(); this.fruitless = now.length ? (this.fruitless || 0) + 1 : 0; if (this.fruitless > 6) return this.halt(); return this.tell(this.think(), [{ say: "relook" }]); }
   yes() { if (this.state == "go" && this.sure && !this.unsettled) { this.confirmed = true; this.next = this.go(); } }
   what(key) { return this.maybe.length ? explain(this.t, this.maybe[0], key, this.ideas.get(this.t).may) : `I don't know where the machine is yet.`; }
+  running(m) { return Object.values(m.t.screens).some(s => m.t.commit.some(k => s.keys[k]?.some(q => q[0] == "go" && q[1] == m.s))); }
   witness() {}
   puzzled() { return this.halt(); }
   aim(want) { this.ideas.get(this.t).want = want; this.confirmed = false; if (this.state != "look") { this.state = "go"; return this.tell(this.think()); } return []; }

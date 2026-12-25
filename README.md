@@ -42,15 +42,21 @@ The hardest case: a machine nobody has taught By Ear, and nobody around. In the 
 7. **Something broke since last time.** Plain code tries the simplest breakages against what was seen, names one only when no other fits, and looks for another way: when Faster and Stop had changed places, it finished with Stop.
 8. **A receipt for whoever runs it.** If she couldn't use it, By Ear writes down each press and the step that stopped her. After a yes it waits in her own drafts. She decides who gets it.
 
-| Test, on made-up machines nobody tuned it on | Set right | Stopped and said so | Never finished | False "it's set" |
-| --- | --- | --- | --- | --- |
-| 2,000 visits, one of three ideas is right | 1,979 | 20 | 1 | **0** |
-| 2,000 visits, all three are wrong | 1,703 | 295 | 2 | **0** |
-| 2,000 visits, only one idea, and it is wrong | 1,404 | 596 | 0 | **0** |
-| 500 visits, a key died | 293 | 207 | 0 | **0** |
-| 500 visits, two keys changed places | 487 | 13 | 0 | **0** |
+**Real machines are untidy.** They go back to their first screen by themselves, fall asleep, jump from the highest number to the lowest, or change one thing when you press another. By Ear expects all of that. A value it saw *before* another key was pressed isn't believed until it has seen that this key leaves it alone. When it can't look again without changing it, it says so together with the question.
 
-The middle visit took 7 or 8 presses. In 2,252 visits to a machine that had changed, it named the breakage 802 times and never named a wrong one. The person and the model in this table are pretend; when an idea has to be replaced, the stand-in may know the answer. So it measures our side: the doubting, the checking and the stopping.
+| Test, on made-up machines nobody tuned it on | Visits | Set right | Stopped and said so | False "it's set" |
+| --- | --- | --- | --- | --- |
+| Tidy, one of three ideas is right | 1,500 | 1,479 | 21 | **0** |
+| Tidy, all three are wrong | 1,500 | 1,312 | 188 | **0** |
+| Tidy, only one idea, and it is wrong | 1,500 | 1,072 | 426 | 1 |
+| It goes back to its first screen by itself | 700 | 687 | 13 | **0** |
+| It falls asleep | 700 | 679 | 21 | **0** |
+| A key quietly changes something else, and the manual doesn't say so | 541 | 518 | 23 | **0** |
+| It wraps round, and the manual doesn't say so | 700 | 680 | 20 | **0** |
+| A key died since last time | 300 | 169 | 131 | **0** |
+| Two keys changed places | 300 | 282 | 18 | **0** |
+
+One visit in the third row never finished. The one false answer came from a request with a number out of reach that was dropped without a word; that is fixed and has a test, and the table is from before the fix. The middle visit took 8 to 11 presses. In about one of eight, it said there was something it couldn't look at again. When a machine had changed, it never named a wrong breakage in these runs. The person and the model are pretend; when an idea has to be replaced, the stand-in may know the answer. So this measures our side: the doubting, the checking and the stopping.
 
 **The open exam** (`npm run exam`): six levels of invented machines. After one lesson, the model has to say what 40 presses it hasn't seen will do, and code marks it. The simple way, "a key does again what it did last time", gets from 52% on the first level to 35% on the last. **Nemotron hasn't taken it yet.**
 
@@ -66,12 +72,12 @@ Nobody can write a guide for every machine. So somebody who can see uses it once
 
 | Test, no model involved | Result |
 | --- | --- |
-| 6,000 made-up machines, used by a pretend person who hits the wrong key 6% of the time, with 4% bad readings | 5,949 set right, 50 stopped and said so, 1 never finished, **0 false "it's set"** |
-| 1,982 wrong ideas about how a machine works (`npm run twins`) | 1,728 caught in the lesson. The other 254, used anyway: 152 set right, 96 stopped, 6 never finished, **0 false "it's set"** |
+| 6,000 made-up machines, used by a pretend person who hits the wrong key 6% of the time, with 4% bad readings | 5,956 set right, 43 stopped and said so, 1 never finished, **0 false "it's set"** |
+| 1,982 wrong ideas about how a machine works (`npm run twins`) | 1,758 caught in the lesson. The other 224, used anyway: 149 set right, 68 stopped, 7 never finished, **0 false "it's set"** |
 | The whole lesson in the 3D kitchen, then used by ear (`test/teach_check.py`) | Two made-up machines, 39 of 39 presses recognised from the picture, set right in 18 and 21 s |
 | In the dark, with a machine from the shelf (`test/taught_dark_check.py`) | Ticket machine set right in 20 s by a scripted hand that only does what the voice says |
 
-**Not known yet:** how good Nemotron's proposals are. In a rehearsal a stand-in proposes, and its first idea is wrong on purpose. `npm run limits` will teach the real one harder and harder machines until it stops learning. The made-up machines are also tidier than real ones.
+**Not known yet:** how good Nemotron's proposals are. In a rehearsal a stand-in proposes, and its first idea is wrong on purpose. `npm run limits` will teach the real one harder and harder machines until it stops learning. The made-up machines are still simpler than real ones.
 
 **Who came before us.** Guiding a blind person's finger on flat panels isn't new: [VizLens](https://doi.org/10.1145/2984511.2984518) (2016) did it, [StateLens](https://arxiv.org/abs/1908.07144) (2019) built a machine's screens from videos with the help of crowd workers, [Poros](https://doi.org/10.1109/TVCG.2026.3747537) (2026) starts from the manual, and [Fingertip](https://github.com/Shivani-Radhakrishnan/fingertip) (2026) guides a finger with a phone. What we add is the doubt: a model's idea of a machine is played back against what was really seen, sent back when it is wrong, and checked again at every press.
 

@@ -1,7 +1,7 @@
 // Something changed. A machine By Ear already knew has answered differently. Plain code tries the simplest breakages one by one against what was seen, keeps every one that explains it, and plans around it.
-import { Twin, reach, clock } from "./twin.js"; import { dedupe } from "./taught.js";
+import { Twin, reach, clock, after } from "./twin.js"; import { dedupe } from "./taught.js";
 // Every place the machine could be now, if it works like this and did that
-export function track(t, first, seen) { let l = where(t, first); for (const s of seen) l = dedupe(l.map(m => m.copy().press(s.key)).filter(m => m.shows(s.shows))); return l; }
+export function track(t, first, seen) { let l = where(t, first); let last = first; for (const s of seen) { l = after(l, s.key, s.shows, last); last = s.shows; } return l; }
 function where(t, v) { const all = reach(t), out = all.filter(m => m.shows(v)); if (clock(v)) for (const m of all) for (const n in t.vars) if (t.vars[n].kind == "typed" && t.screens[m.s].shows.includes(`{${n}}`)) { const c = m.copy(); c.v[n] = v.replace(":", "").replace(/^0+/, ""); if (c.shows(v)) out.push(c); } return dedupe(out); }
 const each = (t, k, f) => { const x = structuredClone(t); for (const s of Object.values(x.screens)) if (s.keys[k]) s.keys[k] = f(s.keys[k]); return x; };
 export function breakages(t, seen) {

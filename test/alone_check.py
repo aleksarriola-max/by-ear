@@ -14,6 +14,7 @@ try:
             shot = 0
             while time.time() - t0 < 500 and g.evaluate("st.mode == 'nora' && performance.now() / 1000 - st.t0 < 200"):
                 g.evaluate("(async () => { for (let i = 0; i < 5; i++) { tick(1, 1 / 12); await new Promise(k => setTimeout(k, 8)); } })()")
+                if os.environ.get("MOODY") and g.evaluate("st.presses == 2 && !st.moody"): g.evaluate("k => { st.moody = 1; st.M.rest(k); st.W.face(st.M.p, st.M); }", os.environ["MOODY"])
                 if shot < 1 and g.evaluate("st.presses > 1"): shot = 1; pic("mid")
                 if g.evaluate("st.guide?.state == 'asking'"):
                     if g.evaluate("!!document.querySelector('#ask button')"): pic("ask")
