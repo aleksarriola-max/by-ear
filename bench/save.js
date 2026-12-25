@@ -1,0 +1,3 @@
+// Real answers go to docs/. Anything a stand-in said goes to out/, which isn't published, with its name on it. One can't be mistaken for the other.
+import { mkdirSync, writeFileSync } from "node:fs"; import { mode } from "../server/nemotron.js";
+export function save(name, out, { live = mode() == "live" } = {}) { const file = live ? `docs/${name}.json` : `out/stand-in-${name}.json`; mkdirSync(live ? "docs" : "out", { recursive: true }); writeFileSync(file, JSON.stringify({ source: live ? "REAL: Nemotron on Nebius Token Factory" : "STAND-IN: not Nemotron. These answers were made by our own code.", ...out }, null, 1)); return file; }

@@ -6,10 +6,29 @@
 
 > "Two. Press." *(the finger slips)* "Wait. It says 0:03. Let's clear it."
 
+**[Try it by ear](https://aleksarriola-max.github.io/by-ear/)**, in your browser. Nothing to install, no account. It talks from the first tap, and you can do all of it with your voice or with a few keys, without looking.
+
+| Without looking | |
+| --- | --- |
+| Voice | "Yes" · "No" · "Again" · "What does it say?" · "Heat, 70" · "Nora" (she does it, you listen) · "Stop". While it's talking, say "By Ear" first, so it never obeys itself |
+| Keys | Arrows move your finger, Space presses, Enter says yes to a question, R repeats, D reads the display, V turns on the microphone, H helps, Escape stops |
+
+## What is real, and what stands in
+| | Status |
+| --- | --- |
+| Finding the finger, reading digits, guiding, doubting, stopping | **Real program**, on pictures of a 3D kitchen |
+| The app on Meta's simulated glasses | **Real run**, 25 December 2026: finger found in 175 of 184 pictures, wrong key noticed, microwave started |
+| Nemotron on Nebius | **Not run yet.** There is no key. In the public page and in rehearsals a stand-in answers, and it is told the truth |
+| Tavily, Composio | **Not run yet.** Stand-ins |
+| A real machine, a real pair of glasses | **Not yet** |
+| A blind or low-vision person | **Not yet.** [How we'll do it](docs/session.md). We don't simulate her answers |
+
+Real results are saved in `docs/`, each marked `"source": "REAL"`. What a stand-in says goes to `out/`, marked `STAND-IN`, and isn't published. The code can't put one in the other's place.
+
+Run it yourself (Node 22.9 or newer, nothing to install):
 ```
-npm start        # Node 22.9 or newer, nothing to install
+npm start
 ```
-Open http://localhost:8080, press **Turn off the lights and try it**. You get a microwave you can't see, first alone, then with By Ear.
 
 ## For judges: two minutes
 1. **Try it in the dark.** Set 2:30 without seeing the keys. Then do it again with By Ear.
@@ -229,6 +248,8 @@ Rows 1, 2, 4, 5, 6 and 7 use a pretend person and a pretend 2-second reader that
 | The stand-in mixes up Stop and Start | Refused before anyone was guided | Same |
 | Tesseract, untuned, on 96 readable displays | 12 right, 3 wrong, 81 unsure | The simple thing to beat, on drawn pictures |
 | **Nemotron on the exam** | **Not run yet** | |
+
+Without looking: `python3 test/ear_check.py` finishes the public demo three ways, only with keys, only with sentences, and with the microphone refused. The person is a script, the sentences come from a stand-in for the browser's speech recognition, and no screen reader was running.
 
 Repeat them: `npm test`, `npm run stress`, `npm run bench -- --baselines`. The camera check is `test/camera_check.py` and needs your own hand photo.
 

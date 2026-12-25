@@ -1,6 +1,8 @@
 # Judge's guide
 
-**Only 90 seconds?** `npm start`, open http://localhost:8080, press **Turn off the lights and try it**. Try to set 2:30 without seeing the keys. Then press **Now with By Ear**. No account, no key, nothing to install.
+**Only 90 seconds?** Open https://aleksarriola-max.github.io/by-ear/ and press **Try it by ear**. Close your eyes: it talks, and Enter says yes. Nothing to install.
+
+**On your own computer:** `npm start`, open http://localhost:8080, press **Turn off the lights and try it**. Try to set 2:30 without seeing the keys. Then press **Now with By Ear**. No account, no key, nothing to install.
 
 **The centre of it** (90 seconds). In *Teach it a machine it has never seen*, press *Nora arrives alone* and choose what the manual gets wrong. Watch the ideas get crossed out. Then press *Come back when something broke*.
 

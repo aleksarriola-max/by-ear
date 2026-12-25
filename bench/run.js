@@ -1,5 +1,5 @@
 // Scores Nemotron on the drawn exam, next to two simple readers. npm run bench [-- --only 10] [-- --baselines]
-import { readFileSync, writeFileSync } from "node:fs"; import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs"; import { save } from "./save.js"; import { execFileSync } from "node:child_process";
 import { readDisplay, readPanel, ready, spent } from "../server/nemotron.js";
 const T = JSON.parse(readFileSync("bench/truth.json")), arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1] ?? true; }, only = +(arg("--only") || 0), url = f => "data:image/jpeg;base64," + readFileSync("bench/img/" + f).toString("base64");
 const time = s => { const m = /^\D*(\d{1,2}):([0-5]\d)\D*$/.exec(s.trim()); return m ? `${+m[1]}:${m[2]}` : null; };
@@ -20,4 +20,4 @@ console.log('"wrong" is the dangerous one. On "hidden" a digit is covered, so "u
 if (readers.nemotron) { out.panels = []; for (const p of T.panels) { try {
   const r = await readPanel(url(p.file), p.w, p.h), k = r.ok ? Object.entries(p.keys).filter(([n, [x, y, w, h]]) => { const b = r.panel.keys[n]; return b && Math.abs(b[0] - x) < w / 2 && Math.abs(b[1] - y) < h / 2; }).length : 0;
   out.panels.push({ file: p.file, accepted: r.ok, why: r.why?.join("; ").slice(0, 200), keys: `${k}/${Object.keys(p.keys).length}`, roles: r.ok && ["cook", "clear", "start"].every(q => r.panel[q] === p[q]), ms: r.ms }); } catch (e) { out.panels.push({ file: p.file, error: e.message.slice(0, 160) }); if (e.code == 429) break; } } console.table(out.panels); }
-out.usd = spent.usd; const file = readers.nemotron ? "docs/bench.json" : "docs/bench-baseline.json"; writeFileSync(file, JSON.stringify(out, null, 1)); console.log(`Spent about $${spent.usd.toFixed(4)}. Saved ${file}`);
+out.usd = spent.usd; const file = readers.nemotron ? save("bench", out) : "docs/bench-baseline.json"; if (!readers.nemotron) writeFileSync(file, JSON.stringify(out, null, 1)); console.log(`Spent about $${spent.usd.toFixed(4)}. Saved ${file}`);
