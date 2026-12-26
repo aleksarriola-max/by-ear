@@ -2,7 +2,7 @@
 
 ![Nora's kitchen. Beside it, what her glasses see: the program has found her finger and reads 0:03 on the display.](docs/cover.jpg)
 
-**Nora can't see the buttons. Her glasses can.** By Ear runs on camera glasses. It watches a blind person's finger on flat glass, tells it where to go, and checks the display after every press.
+**Nora can't see the buttons. Her glasses can.** By Ear is made for camera glasses. It watches a blind person's finger on flat glass, tells it where to go, and checks the display after every press.
 
 > "Two. Press." *(the finger slips)* "Wait. It says 0:03. Let's clear it."
 

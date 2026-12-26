@@ -30,8 +30,9 @@ try:
                     if w.startswith("move"): dir = w[4:]
                     elif w != "ok": dir = None
                     if w.startswith("press") and how == "me":
+                        # a wrong key that does something here: one that does nothing leaves nothing to notice
                         if not wrong and w not in ("pressStart",):
-                            wrong = True; k = g.evaluate("w => { const o = Object.entries(st.M.p.keys).filter(([k]) => k != w && !st.M.twin.commit.includes(k) && k != 'Stop'), a = st.M.p.keys[w]; return o.sort((x, y) => Math.hypot(x[1][0] - a[0], x[1][1] - a[1]) - Math.hypot(y[1][0] - a[0], y[1][1] - a[1]))[0]; }", w[5:])
+                            wrong = True; k = g.evaluate("w => { const o = Object.entries(st.M.p.keys).filter(([k]) => k != w && !st.M.twin.commit.includes(k) && k != 'Stop' && st.M.twin.screens[st.M.m.s].keys[k]?.length), a = st.M.p.keys[w]; return o.sort((x, y) => Math.hypot(x[1][0] - a[0], x[1][1] - a[1]) - Math.hypot(y[1][0] - a[0], y[1][1] - a[1]))[0]; }", w[5:])
                             for _ in range(60):
                                 dx = k[1][0] - g.evaluate("st.ear && document.querySelector('#pad') && st.hand.u"); dy = k[1][1] - g.evaluate("st.hand.v")
                                 if abs(dx) < .03 and abs(dy) < .02: break
