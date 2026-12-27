@@ -37,7 +37,7 @@ npm start
 4. **Take her hand.** Drag on the microwave's glass and tap to press. Try to get a wrong time past it.
 5. **Say yes.** It never starts anything on its own.
 
-Watch the film: [`docs/by-ear-film.mp4`](docs/by-ear-film.mp4). Then turn off the lights and [play it yourself](http://localhost:8080/web/game.html).
+Watch the film, two minutes: [`docs/by-ear.mp4`](docs/by-ear.mp4). The first one says what By Ear is, who it is for and why; then Nora makes dinner. Subtitles: [English](docs/subtitles/en.srt), [Spanish](docs/subtitles/es.srt). Then turn off the lights and [play it yourself](http://localhost:8080/web/game.html).
 
 ## Rehearse it for free
 ```
